@@ -202,13 +202,13 @@
                     <div class="numbered-item">
                         <div class="number">2</div>
                         <div>
-                            <strong>Solution:</strong> KARMA - Specialized multi-agent LLM architecture for automated KG enrichment
+                            <strong>Solution:</strong> KARMA - Knowledge-Augmented Retrieval and Multi-agent Architecture for automated KG enrichment
                         </div>
                     </div>
                     <div class="numbered-item">
                         <div class="number">3</div>
                         <div>
-                            <strong>Key Innovation:</strong> 9 specialized agents for extraction, validation, and conflict resolution
+                            <strong>Key Innovation:</strong> 8 specialized agents + 1 Central Controller for extraction, validation, and conflict resolution
                         </div>
                     </div>
                     <div class="numbered-item">
@@ -229,7 +229,7 @@
                         <div class="label">Articles annually<br>in biomedical literature</div>
                     </div>
                     <div class="metric-card">
-                        <div class="value">20K+</div>
+                        <div class="value">~20K</div>
                         <div class="label">New papers<br>daily (approx.)</div>
                     </div>
                     <div class="metric-card">
@@ -440,7 +440,7 @@
                 <h2>Quality Metrics</h2>
                 <div class="metrics-grid">
                     <div class="metric-box">
-                        <h3><span style="color: #4fc3f7;">MConf↑ Mean Confidence</span></h3>
+                        <h3><span style="color: #4fc3f7;">MCon↑ Mean Confidence</span></h3>
                         <p>Average confidence score from Evaluator Agent</p>
                         <ul style="font-size: 13px;">
                             <li>Measures certainty of triple extraction</li>
@@ -520,7 +520,7 @@
                         </ul>
                     </div>
                     <div class="metric-box">
-                        <h3><span style="color: #9c27b0;">👤 HES↑ Human Evaluation Score</span></h3>
+                        <h3><span style="color: #9c27b0;">👤 RHE↑ Human Evaluation</span></h3>
                         <p>Expert-validated correctness assessment</p>
                         <ul style="font-size: 13px;">
                             <li>Domain experts manually review sample</li>
@@ -601,11 +601,11 @@
                         <p><strong>Gene-disease and drug relationships</strong></p>
                         <div class="code-block" style="font-size: 12px;">
                             EGFR --causes--> lung adenocarcinoma<br>
-                            MConf: 0.75 | MRel: 0.40 | MCla: 0.60<br><br>
+                            MCon: 0.75 | MRel: 0.40 | MCla: 0.60<br><br>
 
                             Drug treatment:<br>
                             MTX-531 --treats--> HNSCC<br>
-                            MConf: 0.99 | MRel: 0.80 | MCla: 0.50
+                            MCon: 0.99 | MRel: 0.80 | MCla: 0.50
                         </div>
                     </div>
                     <div class="metric-box">
@@ -613,10 +613,10 @@
                         <p><strong>Protein interactions and functions</strong></p>
                         <div class="code-block" style="font-size: 12px;">
                             p53 --induces--> apoptosis<br>
-                            MConf: 0.95 | MRel: 0.70 | MCla: 0.85<br><br>
+                            MCon: 0.95 | MRel: 0.70 | MCla: 0.85<br><br>
 
                             MDM2 --interacts_with--> p53<br>
-                            MConf: 0.95 | MRel: 0.20 | MCla: 0.90
+                            MCon: 0.95 | MRel: 0.20 | MCla: 0.90
                         </div>
                     </div>
                     <div class="metric-box">
@@ -624,10 +624,10 @@
                         <p><strong>Metabolic pathways</strong></p>
                         <div class="code-block" style="font-size: 12px;">
                             G6PD --activates--> NADPH production<br>
-                            MConf: 0.75 | MRel: 0.80 | MCla: 0.50<br><br>
+                            MCon: 0.75 | MRel: 0.80 | MCla: 0.50<br><br>
 
                             NADPH --prevents--> chromosome missegregation<br>
-                            MConf: 0.75 | MRel: 0.80 | MCla: 0.80
+                            MCon: 0.75 | MRel: 0.80 | MCla: 0.80
                         </div>
                     </div>
                 </div>
@@ -645,12 +645,32 @@
 
             <!-- SLIDE 17: Genomics Results -->
             <section>
+                <h2>Genomics Results: DeepSeek-v3</h2>
+                <p><strong>Highest coverage while maintaining accuracy</strong></p>
+                <div class="metrics-grid">
+                    <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
+                        <div class="value">38,230</div>
+                        <div class="label">∆Cov↑ Coverage</div>
+                    </div>
+                    <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
+                        <div class="value">0.831</div>
+                        <div class="label">RLC↑ Correctness</div>
+                    </div>
+                    <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
+                        <div class="value">3.9×</div>
+                        <div class="label">vs GPT-4o<br>Coverage</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 18: Proteomics Results -->
+            <section>
                 <h2>Proteomics Results: DeepSeek-v3</h2>
                 <p><strong>Best QA coherence overall</strong></p>
                 <div class="metrics-grid">
                     <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
                         <div class="value">0.845</div>
-                        <div class="label">MConf↑ Confidence</div>
+                        <div class="label">MCon↑ Confidence</div>
                     </div>
                     <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
                         <div class="value">0.724</div>
@@ -663,14 +683,11 @@
                 </div>
             </section>
 
-            <!-- SLIDE 18: Proteomics Results -->
-            <section>
-                <h2>Metabolomics Results: DeepSeek-v3</h2>
-                <p><strong>Most challenging but shows impressive extrapolation</strong></p>
+            <!-- SLIDE 19: Metabolomics Results -->
                 <div class="metrics-grid">
                     <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
                         <div class="value">5,840</div>
-                        <div class="label">∆Cov↑ Coverage Gain</div>
+                        <div class="label">∆Cov↑ Coverage</div>
                     </div>
                     <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
                         <div class="value">1,752</div>
@@ -679,40 +696,6 @@
                     <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
                         <div class="value">127%</div>
                         <div class="label">vs GPT-4o<br>Connectivity</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SLIDE 19: Metabolomics Results -->
-            <section>
-                <h2>Model Comparison</h2>
-                <div class="metrics-grid">
-                    <div class="metric-box">
-                        <h3><span style="color: #4caf50;">🏆 DeepSeek-v3</span></h3>
-                        <p><strong>Best overall (17/24 metrics)</strong></p>
-                        <ul style="font-size: 13px;">
-                            <li>3.9× higher coverage than GPT-4o</li>
-                            <li>Only 5.6% lower correctness</li>
-                            <li>Optimal for KG enrichment</li>
-                        </ul>
-                    </div>
-                    <div class="metric-box">
-                        <h3><span style="color: #ff9800;">🔧 GPT-4o</span></h3>
-                        <p><strong>Highest correctness</strong></p>
-                        <ul style="font-size: 13px;">
-                            <li>Best RLC correctness score</li>
-                            <li>Lower coverage than DeepSeek</li>
-                            <li>Best for precision tasks</li>
-                        </ul>
-                    </div>
-                    <div class="metric-box">
-                        <h3><span style="color: #2196f3;">🧩 GLM-4</span></h3>
-                        <p><strong>Domain specialist</strong></p>
-                        <ul style="font-size: 13px;">
-                            <li>Best QA coherence in metabolomics</li>
-                            <li>Competitive in coverage</li>
-                            <li>Last 9B parameter model</li>
-                        </ul>
                     </div>
                 </div>
             </section>
