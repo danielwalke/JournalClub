@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KARMA - Multi-Agent LLM Framework for Knowledge Graph Enrichment</title>
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css">
+    <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/black.css">
+    <style>
+        .reveal h1, .reveal h2, .reveal h3 {
+            text-transform: none;
+        }
+        .reveal .slides section {
+            font-size: 26px;
+        }
+        .reveal .slides ul {
+            display: block;
+        }
+        .reveal .slides li {
+            margin-bottom: 12px;
+        }
+        .two-columns {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            align-items: start;
+        }
+        .two-columns-unequal {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+            align-items: start;
+        }
+        .two-columns-unequal .column:first-child {
+            flex: 1.2;
+        }
+        .two-columns-unequal .column:last-child {
+            flex: 0.8;
+        }
+        .column {
+            flex: 1;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .metric-box {
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .metric-box h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #4fc3f7;
+        }
+        .metric-box ul {
+            font-size: 16px;
+            margin-left: 20px;
+        }
+        .highlight-box {
+            background: rgba(59, 130, 246, 0.3);
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin-top: 30px;
+            text-align: left;
+            border-radius: 4px;
+        }
+        .highlight-box strong {
+            color: #4fc3f7;
+        }
+        .code-block {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .image-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .image-container img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .image-with-caption {
+            text-align: center;
+        }
+        .image-with-caption img {
+            max-width: 100%;
+            height: auto;
+            max-height: 450px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .image-with-caption .caption {
+            font-size: 18px;
+            font-style: italic;
+            color: #b0bec5;
+            margin-top: 10px;
+        }
+        .agent-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .agent-box {
+            background: rgba(79, 195, 247, 0.2);
+            padding: 12px 20px;
+            border-radius: 20px;
+            border: 2px solid #4fc3f7;
+            font-size: 16px;
+        }
+        .agent-arrow {
+            color: #4fc3f7;
+            font-size: 24px;
+            align-self: center;
+        }
+        .formula {
+            background: rgba(100, 181, 246, 0.15);
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            font-size: 18px;
+            text-align: center;
+            margin: 15px 0;
+            border: 1px solid rgba(79, 195, 247, 0.4);
+        }
+        .formula strong {
+            color: #4fc3f7;
+        }
+        .metric-highlight {
+            color: #4fc3f7;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        .metric-arrow {
+            color: #81c784;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+        .metrics-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 18px;
+        }
+        .metrics-table th,
+        .metrics-table td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .metrics-table th {
+            background: rgba(79, 195, 247, 0.2);
+            color: #4fc3f7;
+        }
+        .metrics-table tr:nth-child(even) {
+            background: rgba(255,255,255,0.05);
+        }
+        .metrics-table .best-score {
+            color: #81c784;
+            font-weight: bold;
+        }
+        .success-color {
+            color: #81c784;
+        }
+        .warning-color {
+            color: #ffb74d;
+        }
+        .info-color {
+            color: #4fc3f7;
+        }
+        .danger-color {
+            color: #e57373;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 2px;
+        }
+        .badge-success {
+            background: rgba(129, 199, 132, 0.3);
+            color: #81c784;
+        }
+        .badge-info {
+            background: rgba(79, 195, 247, 0.3);
+            color: #4fc3f7;
+        }
+        .badge-warning {
+            background: rgba(255, 183, 77, 0.3);
+            color: #ffb74d;
+        }
+        .vertical-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .step-number {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, #4fc3f7, #29b6f6);
+            border-radius: 50%;
+            color: white;
+            font-weight: bold;
+            margin-right: 10px;
+            flex-shrink: 0;
+        }
+        .step-item {
+            display: flex;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Slide 1: Title -->
+            <section>
+                <h1>KARMA</h1>
+                <h2>Multi-Agent LLM Framework for Knowledge Graph Enrichment</h2>
+                <p>Bioinformatics Group Presentation</p>
+                <p><span class="badge badge-info">15 Minutes</span> <span class="badge badge-success">25 Slides</span></p>
+                <div style="margin-top: 40px;">
+                    <p style="font-size: 20px; color: #b0bec5;">Knowledge Augmentation Framework with Robust Multi-agent Architecture</p>
+                </div>
+            </section>
+
+            <!-- Slide 2: Overview -->
+            <section>
+                <h2>Overview</h2>
+                <ul>
+                    <li><strong>Problem:</strong> Scientific literature grows exponentially - knowledge graphs (KGs) need automated enrichment</li>
+                    <li><strong>Solution:</strong> KARMA - <strong>K</strong>nowledge <strong>A</strong>ugmentation framework with <strong>R</strong>obust <strong>M</strong>ulti-agent <strong>A</strong>rchitecture</li>
+                    <li><strong>Key Innovation:</strong> Specialized LLM agents for extraction, validation, and conflict resolution</li>
+                    <li><strong>Domains:</strong> Genomics, Proteomics, Metabolomics</li>
+                </ul>
+            </section>
+
+            <!-- Slide 3: Why KARMA? -->
+            <section>
+                <h2>Why KARMA?</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Challenges</h3>
+                        <ul>
+                            <li>Scale - Manual curation impossible</li>
+                            <li>Accuracy - LLMs need specialized guidance</li>
+                            <li>Conflicts - Contradictory findings in literature</li>
+                            <li>Verification - Multi-source validation needed</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Scale of Problem</h3>
+                        <ul>
+                            <li>58.5 new biomedical papers/day</li>
+                            <li>Complex gene-protein-disease relationships</li>
+                            <li>Domain-specific ontologies (UMLS, MeSH, SNOMED)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 4: Architecture -->
+            <section>
+                <h2>KARMA Architecture</h2>
+                <p>Nine specialized agents working in coordination</p>
+                <ol>
+                    <li>Ingestion Agent - PDF/HTML → normalized text</li>
+                    <li>Reader Agent - Relevant segment extraction</li>
+                    <li>Summarizer Agent - Text condensation</li>
+                    <li>Entity Extraction Agent - Named entity recognition</li>
+                    <li>Relationship Extraction Agent - Link detection</li>
+                    <li>Schema Alignment Agent - Ontology mapping</li>
+                    <li>Conflict Resolution Agent - Contradiction handling</li>
+                    <li>Evaluator Agent - Quality scoring</li>
+                    <li>Integration Agent - Final KG update</li>
+                </ol>
+            </section>
+
+            <!-- Slide 5: Quality Evaluation Framework -->
+            <section>
+                <h2>Quality Evaluation Framework</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3>Core Metrics</h3>
+                        <ul>
+                            <li>Confidence Score</li>
+                            <li>Clarity Score</li>
+                            <li>Relevance Score</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Graph Statistics</h3>
+                        <ul>
+                            <li>Coverage Gain</li>
+                            <li>Connectivity Gain</li>
+                            <li>Entity Expansion</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Quality Indicators</h3>
+                        <ul>
+                            <li>Conflict Ratio</li>
+                            <li>LLM Correctness</li>
+                            <li>Human Evaluation</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 6: Core Metrics Explained -->
+            <section>
+                <h2>MCon, MCla, MRel: Core Metrics</h2>
+                <p><strong>Average scores assessing intrinsic quality of extracted triples</strong></p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>MCon (Average Confidence)</h3>
+                        <ul>
+                            <li>Mean confidence scores across all new triples</li>
+                            <li>Reflects reliability of extraction</li>
+                            <li>Computed by: 1/N Σ C(tᵢ)</li>
+                            <li>Based on verification signals from multiple LLM checks</li>
+                        </ul>
+                        <div class="code-block">
+                            C(t) = σ(α₁v₁ + α₂v₂ + ...)<br>
+                            where σ(x) = 1/(1+e⁻ˣ)
+                        </div>
+                    </div>
+                    <div class="column">
+                        <h3>MCla (Average Clarity)</h3>
+                        <ul>
+                            <li>Indicates how unambiguous each relation is</li>
+                            <li>Measures directness of relationship</li>
+                            <li>High clarity → well-defined, explicit relationships</li>
+                            <li>Low clarity → vague or implicit relationships</li>
+                        </ul>
+                        <div class="code-block">
+                            Cl(t) = σ(β₁c₁ + β₂c₂ + ...)<br>
+                            Examples:<br>
+                            "inhibits" → high clarity<br>
+                            "associated with" → low clarity
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: Relevance Metric -->
+            <section>
+                <h2>MRel: Average Relevance</h2>
+                <p><strong>Assesses domain significance of triples</strong></p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Computation</h3>
+                        <ul>
+                            <li>Mean relevance scores across all triples</li>
+                            <li>Computed by: 1/N Σ R(tᵢ)</li>
+                            <li>Not all correct knowledge is equally valuable</li>
+                            <li>Domain-specific scoring</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Relevance Scoring Factors</h3>
+                        <ul>
+                            <li>Freshness: Novel or established knowledge?</li>
+                            <li>Importance: How critical to domain?</li>
+                            <li>Applicability: Clinical or theoretical?</li>
+                            <li>Citation potential: Likely to be used?</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <strong>Key Insight:</strong> A triple can have high confidence (MCon) but low relevance (MRel) if it's about obscure, domain-edge knowledge that's unlikely to impact research.
+                </div>
+            </section>
+
+            <!-- Slide 8: Graph Statistics Metrics -->
+            <section>
+                <h2>∆Cov and ∆Con: Graph Statistics</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>∆Cov (Coverage Gain)</h3>
+                        <p><strong>How many NEW entities gained?</strong></p>
+                        <ul>
+                            <li>Number of newly introduced entities not previously in KG</li>
+                            <li>Measures expansion of knowledge scope</li>
+                            <li>Formula: |E_new ∩ E_old| (new unique entities)</li>
+                            <li>Higher → more comprehensive knowledge base</li>
+                        </ul>
+                        <div class="code-block">
+                            Example:<br>
+                            Before: 10,000 genes in KG<br>
+                            After KARMA: 15,000 genes<br>
+                            ∆Cov = 5,000 genes
+                        </div>
+                    </div>
+                    <div class="column">
+                        <h3>∆Con (Connectivity Gain)</h3>
+                        <p><strong>How much more connected is the KG?</strong></p>
+                        <ul>
+                            <li>Net increase in node degrees</li>
+                            <li>Summed over all existing entities</li>
+                            <li>Formula: Σ(degree_after(v) - degree_before(v))</li>
+                            <li>Higher → more interconnected knowledge</li>
+                        </ul>
+                        <div class="code-block">
+                            Example:<br>
+                            Gene X: 3 connections → 8 connections<br>
+                            Gene Y: 5 connections → 5 connections<br>
+                            Gene Z: 2 connections → 7 connections<br>
+                            ∆Con = (8-3) + (5-5) + (7-2) = 10
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 9: Quality Indicators -->
+            <section>
+                <h2>RCR, RLC, CQA: Quality Indicators</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3>RCR (Conflict Ratio)</h3>
+                        <p><strong>↓</strong> indicates conflicts removed</p>
+                        <ul>
+                            <li>Fraction of new edges removed by ConflictResolutionAgent</li>
+                            <li>Detects contradictions with existing KG</li>
+                            <li>Formula: edges_removed / edges_generated</li>
+                            <li>Lower is better (fewer conflicts)</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3>RLC (LLM-based Correctness)</h3>
+                        <p><strong>↑</strong> indicates correctness</p>
+                        <ul>
+                            <li>Hold-out LLM judges each triple</li>
+                            <li>Categorizes: likely correct, uncertain, or incorrect</li>
+                            <li>Formula: # likely correct / # all triples</li>
+                            <li>Higher is better</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3>CQA (QA Coherence)</h3>
+                        <p><strong>↑</strong> indicates coherence</p>
+                        <ul>
+                            <li>Tests answerability of domain-specific questions</li>
+                            <li>Requires KG traversal to find answers</li>
+                            <li>Formula: # plausible answers / # total questions</li>
+                            <li>Higher is better</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 10: Evaluation Methodology Overview -->
+            <section>
+                <h2>Evaluation Methodology: Overview</h2>
+                <p><strong>Challenge: No gold-standard dataset exists for this task</strong></p>
+                <ul>
+                    <li>Cannot compare against "ground truth" like traditional NLP tasks</li>
+                    <li>Solution: Multi-faceted approach combining automated and human evaluation</li>
+                    <li>Three complementary evaluation layers:</li>
+                </ul>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Automated Metrics</h3>
+                        <ul>
+                            <li>LLM-based triple verification</li>
+                            <li>Graph-level structural analysis</li>
+                            <li>Conflict detection</li>
+                            <li>QA coherence testing</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Human Evaluation</h3>
+                        <ul>
+                            <li>Domain expert review</li>
+                            <li>Manual triple validation</li>
+                            <li>Semantic correctness check</li>
+                            <li>Practical utility assessment</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <strong>Hybrid Approach:</strong> Allows evaluation at scale (automated) with high confidence (human validation on subsets)
+                </div>
+            </section>
+
+            <!-- Slide 11: LLM-based Triple Verification -->
+            <section>
+                <h2>RLC: How LLM-based Verification Works</h2>
+                <p><strong>Hold-out LLM approach for correctness assessment</strong></p>
+                <ol>
+                    <li><strong>Separation:</strong> Use a different LLM than the extraction backbone</li>
+                    <li><strong>Input:</strong> Each extracted triple (head, relation, tail)</li>
+                    <li><strong>Prompting:</strong> Ask LLM: "Is this relationship likely correct?"</li>
+                    <li><strong>Classification:</strong> LLM outputs one of three:
+                        <ul>
+                            <li>✓ Likely correct</li>
+                            <li>? Uncertain</li>
+                            <li>✗ Likely incorrect</li>
+                        </ul>
+                    </li>
+                </ol>
+                <div class="code-block">
+                    <strong>LLM Prompt Example:</strong><br>
+                    <br>
+                    "Given the triple: 'EGFR --causes--> lung adenocarcinoma'<br>
+                    Evaluate if this biomedical relationship is likely correct.<br>
+                    Respond with one of: 'LIKELY_CORRECT', 'UNCERTAIN', or 'LIKELY_INCORRECT'<br>
+                    Provide brief justification."
+                </div>
+                <div class="highlight-box">
+                    <strong>Score Calculation:</strong> RLC = # likely correct / total triples
+                </div>
+            </section>
+
+            <!-- Slide 12: QA Coherence Test -->
+            <section>
+                <h2>CQA: Question-Answer Coherence Evaluation</h2>
+                <p><strong>Testing practical utility through KG traversal</strong></p>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Question Curation</h3>
+                        <ul>
+                            <li>50-100 domain-specific questions created</li>
+                            <li>Vary complexity: simple lookups → multi-hop queries</li>
+                            <li>Questions require KG traversal for answers</li>
+                            <li>Categorized by difficulty and domain</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Answer Generation</h3>
+                        <ul>
+                            <li>For each question, traverse KG to find answer</li>
+                            <li>Follow paths through triples</li>
+                            <li>Collect all potential answer entities</li>
+                            <li>Use LLM to assess answer plausibility</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <strong>Example Question:</strong><br>
+                    "Which drugs target proteins that are upregulated in lung cancer?"<br>
+                    <br>
+                    <strong>KG Traversal:</strong><br>
+                    lung cancer --upregulates--> EGFR<br>
+                    EGFR --targeted_by--> Erlotinib<br>
+                    <br>
+                    <strong>Answer:</strong> Erlotinib
+                </div>
+                <div class="highlight-box">
+                    <strong>Scoring:</strong> CQA = # plausible answers / # total questions
+                </div>
+            </section>
+
+            <!-- Slide 13: Human Evaluation Process -->
+            <section>
+                <h2>RHE: Human Evaluation Methodology</h2>
+                <p><strong>Expert validation for ultimate quality assurance</strong></p>
+                <ul>
+                    <li><strong>Reviewers:</strong> Two domain experts (from Table 1)</li>
+                    <li><strong>Sample:</strong> Subsets of 50-100 triples per domain</li>
+                    <li><strong>Criteria:</strong>
+                        <ul>
+                            <li>Factual correctness</li>
+                            <li>Semantic precision</li>
+                            <li>Domain relevance</li>
+                            <li>Practical utility</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Process</h3>
+                        <ol>
+                            <li>Blind evaluation (no model labels)</li>
+                            <li>Independent scoring</li>
+                            <li>Cross-check consistency</li>
+                            <li>Resolve disagreements via discussion</li>
+                        </ol>
+                    </div>
+                    <div class="column">
+                        <h3>Scoring Scale</h3>
+                        <ul>
+                            <li>1.0: Definitely correct</li>
+                            <li>0.75: Likely correct</li>
+                            <li>0.5: Uncertain</li>
+                            <li>0.25: Likely incorrect</li>
+                            <li>0.0: Definitely incorrect</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <strong>Result:</strong> Final quality metric combining automated precision with human reliability check
+                </div>
+            </section>
+
+            <!-- Slide 14: Conflict Resolution Evaluation -->
+            <section>
+                <h2>RCR: Evaluating Conflict Resolution</h2>
+                <p><strong>Measuring how effectively agents handle contradictions</strong></p>
+                <ul>
+                    <li><strong>Types of Conflicts Detected:</strong>
+                        <ul>
+                            <li>Direct contradictions: "Drug X treats Disease Y" vs "Drug X causes Disease Y"</li>
+                            <li>Partial contradictions: Context-dependent relationships</li>
+                            <li>External contradictions: Conflict with existing KG</li>
+                        </ul>
+                    </li>
+                </ul>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Detection Process</h3>
+                        <ol>
+                            <li>Compare new triples against existing KG</li>
+                            <li>Identify triple pairs with same entities, opposite relations</li>
+                            <li>Use ConflictResolutionAgent LLM to evaluate</li>
+                            <li>Apply conflict penalty to refinement scores</li>
+                        </ol>
+                    </div>
+                    <div class="column">
+                        <h3>Resolution Strategies</h3>
+                        <ol>
+                            <li><strong>Discard:</strong> Remove conflicting triple</li>
+                            <li><strong>Flag:</strong> Mark for expert review</li>
+                            <li><strong>Integrate:</strong> Keep both with contextual notes</li>
+                        </ol>
+                    </div>
+                </div>
+                <div class="code-block">
+                    <strong>Formula:</strong> RRC↓ = triples_removed / triples_generated<br>
+                    <br>
+                    <strong>Example:</strong><br>
+                    Generated: 1000 triples<br>
+                    Conflicting: 157 triples<br>
+                    RRC = 157 / 1000 = 0.157 (15.7%)
+                </div>
+            </section>
+
+            <!-- Slide 15: Experimental Setup -->
+            <section>
+                <h2>Experimental Setup</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Data Sources</h3>
+                        <ul>
+                            <li>Genomics: 720 papers</li>
+                            <li>Proteomics: 360 papers</li>
+                            <li>Metabolomics: 120 papers</li>
+                            <br>
+                            <p><strong>Total: 1,200 papers from PubMed</strong></p>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>LLM Backbones Tested</h3>
+                        <ul>
+                            <li>GLM-4 (9B params)</li>
+                            <li>GPT-4o (72.4 MMLU)</li>
+                            <li>DeepSeek-v3 (37B MoE)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 16: DeepSeek-v3 Results -->
+            <section>
+                <h2>DeepSeek-v3 Performance Results</h2>
+                <ul>
+                    <li><strong>Genomics:</strong> ∆Cov = 38,230 entities | RLC = 0.831 correctness
+                        <br><small>3.9× higher coverage than GPT-4o, only 5.6% lower correctness</small>
+                    </li>
+                    <li><strong>Proteomics:</strong> MCon = 0.845 | ∆Con = 1.468
+                        <br><small>19.1% higher coverage than GPT-4o, best QA coherence</small>
+                    </li>
+                    <li><strong>Metabolomics:</strong> ∆Con = 1,752 (127% above GPT-4o)
+                        <br><small>Uniquely extrapolates from limited data</small>
+                    </li>
+                </ul>
+                <div class="highlight-box">
+                    <strong>Bottom Line:</strong> Specialized agents working together extract more accurate knowledge than any single model alone.
+                </div>
+            </section>
+
+            <!-- Slide 17: Key Findings -->
+            <section>
+                <h2>Key Findings</h2>
+                <ol>
+                    <li>Multi-agent outperforms single-agent in all metrics</li>
+                    <li>Domain-specific performance: Genomics → largest scale, Metabolomics → most challenging</li>
+                    <li>LLM backbone matters: DeepSeek-v3 achieves best balance</li>
+                    <li>Conflict resolution critical: 4.6%-14.4% accuracy improvement</li>
+                </ol>
+            </section>
+
+            <!-- Slide 18: Ablation Study -->
+            <section>
+                <h2>Ablation Study Results</h2>
+                <p>Removing agents significantly impacts quality:</p>
+                <ul>
+                    <li><strong>Without Summarizer:</strong> 22.9% QA drop (0.612 → 0.472)
+                        <br><small>Unfiltered text introduces noise</small>
+                    </li>
+                    <li><strong>Without Conflict Resolution:</strong> 4.9% correctness drop
+                        <br><small>Especially critical for resolving contradictions</small>
+                    </li>
+                    <li><strong>Without Evaluator:</strong> 9.7% usability drop
+                        <br><small>Low-confidence edges degrade answer quality</small>
+                    </li>
+                </ul>
+                <p><small>Metrics measured across all three domains</small></p>
+            </section>
+
+            <!-- Slide 19: Genomics Example -->
+            <section>
+                <h2>Genomics: Gene-Disease Relationships</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Extracted Knowledge Triples</h3>
+                        <div class="code-block">
+                            EGFR --causes--> lung adenocarcinoma<br>
+                            &nbsp;&nbsp;Conf: 0.75 | Rel: 0.40<br>
+                            <br>
+                            T790M --causes--> NSCLC<br>
+                            &nbsp;&nbsp;Conf: 0.98 | Rel: 0.20<br>
+                            <br>
+                            MTX-531 --treats--> HNSCC<br>
+                            &nbsp;&nbsp;Conf: 0.99 | Rel: 0.80
+                        </div>
+                    </div>
+                    <div class="column">
+                        <h3>Clinical Applications</h3>
+                        <ul>
+                            <li>EGFR variants in lung cancer</li>
+                            <li>Drug-target interactions</li>
+                            <li>Pathway associations</li>
+                            <li>Therapeutic targets</li>
+                            <li>Biomarker discovery</li>
+                            <li>Precision oncology</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 20: Proteomics Example -->
+            <section>
+                <h2>Proteomics: Protein-Protein Interactions</h2>
+                <div class="code-block">
+                    p53 --induces--> apoptosis (Conf: 0.95 | Rel: 0.70)<br>
+                    MDM2 --interacts_with--> p53 (Conf: 0.95 | Rel: 0.20)<br>
+                    NOS2 --produces--> nitric oxide (Conf: 0.95 | Rel: 0.90)<br>
+                    NOS2 --promotes--> tumor growth (Conf: 0.85 | Rel: 0.85)
+                </div>
+                <p><strong>Key Insight:</strong> Complex protein networks require understanding of:
+                <ul>
+                    <li>Activation/inhibition relationships</li>
+                    <li>Pathway cascades</li>
+                    <li>Context-dependent interactions</li>
+                </ul>
+                </p>
+            </section>
+
+            <!-- Slide 21: Metabolomics Example -->
+            <section>
+                <h2>Metabolomics: Cellular Pathways</h2>
+                <div class="code-block">
+                    G6PD --activates--> NADPH production (Conf: 0.75)<br>
+                    NADPH surge --prevents--> chromosome missegregation (Conf: 0.75)<br>
+                    Alzheimer's model --impairs--> memory formation (Conf: 0.85)<br>
+                    ROS signaling --important--> memory (Conf: 0.75)
+                </div>
+                <p><small>Metabolomics most challenging due to sparse, novel relationships</small></p>
+            </section>
+
+            <!-- Slide 22: Limitations -->
+            <section>
+                <h2>Limitations</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Current Constraints</h3>
+                        <ul>
+                            <li>Primarily LLM-based metrics</li>
+                            <li>Limited human expert validation</li>
+                            <li>Variable domain performance</li>
+                            <li>Metabolomics shows 12% lower QA coherence</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Challenges</h3>
+                        <ul>
+                            <li>Sparse relationships</li>
+                            <li>Rare metabolic pathways difficult to model</li>
+                            <li>Expert verification needed for clinical use</li>
+                            <li>Large corpora require significant compute</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 23: Future Directions -->
+            <section>
+                <h2>Future Directions</h2>
+                <ul>
+                    <li>Hybrid neuro-symbolic approaches</li>
+                    <li>Optimized agent coordination protocols</li>
+                    <li>Domain-specific fine-tuning</li>
+                    <li>Real-time expert feedback integration</li>
+                    <li>Cross-domain knowledge transfer</li>
+                </ul>
+            </section>
+
+            <!-- Slide 24: Takeaways -->
+            <section>
+                <h2>Takeaways</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3>Multi-Agent Advantage</h3>
+                        <ul>
+                            <li>Specialized agents outperform single models</li>
+                            <li>Conflict resolution improves accuracy</li>
+                            <li>Scalable to multiple domains</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Practical Impact</h3>
+                        <ul>
+                            <li>Automated KG enrichment from literature</li>
+                            <li>Support for clinical decision systems</li>
+                            <li>Foundation for AI-driven research</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 25: Thank You -->
+            <section>
+                <h2>Thank You!</h2>
+                <h3>Questions?</h3>
+                <hr>
+                <p><em>Paper: "KARMA: Knowledge Augmentation Framework with Robust Multi-agent Architecture"</em></p>
+                <p><small>Evaluation across genomics, proteomics, and metabolomics domains using GLM-4, GPT-4o, and DeepSeek-v3 backbones.</small></p>
+            </section>
+        </div>
+    </div>
+
+    <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide',
+            width: 1200,
+            height: 800,
+            margin: 0.04,
+            minScale: 0.2,
+            maxScale: 2.0,
+            slideNumber: true
+        });
+    </script>
+</body>
+</html>

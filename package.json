@@ -1,0 +1,23 @@
+{
+  "name": "may_2_2026",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "bash start_presentation.sh",
+    "test:e2e": "playwright test",
+    "test:watch": "playwright test --watch",
+    "test:install": "playwright install chromium"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.59.1",
+    "@slidev/cli": "^52.15.1",
+    "@slidev/theme-default": "^0.25.0"
+  },
+  "dependencies": {
+    "reveal.js": "^6.0.1"
+  }
+}
