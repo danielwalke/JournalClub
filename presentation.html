@@ -22,6 +22,13 @@
             display: flex;
             gap: 30px;
         }
+        .three-columns {
+            display: flex;
+            gap: 20px;
+        }
+        .three-columns .column {
+            flex: 1;
+        }
         .metrics-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -143,17 +150,30 @@
             border-radius: 5px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
-        .finding-box {
-            padding: 20px;
-            border-radius: 8px;
+        .numbered-item {
+            display: flex;
+            align-items: flex-start;
             margin-bottom: 20px;
+        }
+        .numbered-item .number {
+            background: rgba(79, 195, 247, 0.2);
+            border: 2px solid #4fc3f7;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-weight: bold;
+            flex-shrink: 0;
         }
     </style>
 </head>
 <body>
     <div class="reveal">
         <div class="slides">
-            <!-- Slide 1: Title -->
+            <!-- SLIDE 1: Title -->
             <section>
                 <h1>KARMA</h1>
                 <h2>Multi-Agent LLM Framework for Knowledge Graph Enrichment</h2>
@@ -164,44 +184,126 @@
                 </div>
             </section>
 
-            <!-- Slide 2: Overview -->
+            <!-- SLIDE 2: Overview -->
             <section>
                 <h2>Overview</h2>
-                <div style="margin-top: 30px;">
-                    <ul>
-                        <li><strong>Problem:</strong> Scientific literature grows exponentially - knowledge graphs (KGs) need automated enrichment</li>
-                        <li><strong>Solution:</strong> KARMA - <strong>K</strong>nowledge <strong>A</strong>ugmentation framework with <strong>R</strong>obust <strong>M</strong>ulti-agent <strong>A</strong>rchitecture</li>
-                        <li><strong>Key Innovation:</strong> Specialized LLM agents for extraction, validation, and conflict resolution</li>
-                        <li><strong>Domains:</strong> Genomics, Proteomics, Metabolomics</li>
-                    </ul>
+                <div class="numbered-item">
+                    <div class="number">1</div>
+                    <div>
+                        <strong>Problem:</strong> Scientific literature grows exponentially - knowledge graphs (KGs) need automated enrichment
+                    </div>
+                </div>
+                <div class="numbered-item">
+                    <div class="number">2</div>
+                    <div>
+                        <strong>Solution:</strong> KARMA - <strong>K</strong>nowledge <strong>A</strong>ugmentation framework with <strong>R</strong>obust <strong>M</strong>ulti-agent <strong>A</strong>rchitecture
+                    </div>
+                </div>
+                <div class="numbered-item">
+                    <div class="number">3</div>
+                    <div>
+                        <strong>Key Innovation:</strong> Specialized LLM agents for extraction, validation, and conflict resolution
+                    </div>
+                </div>
+                <div class="numbered-item">
+                    <div class="number">4</div>
+                    <div>
+                        <strong>Domains:</strong> Genomics, Proteomics, Metabolomics
+                    </div>
                 </div>
             </section>
 
-            <!-- Slide 3: Why KARMA? -->
+            <!-- SLIDE 3: Problem Scale -->
+            <section>
+                <h2>The Problem: Information Overload</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="value">7M+</div>
+                        <div class="label">Articles annually<br>in biomedical literature</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="value">58.5</div>
+                        <div class="label">Average papers<br>per day</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="value">3</div>
+                        <div class="label">Key domains<br>Genomics • Proteomics • Metabolomics</div>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 30px;">
+                    <strong>Challenge:</strong> Manual curation impossible - need automated KG enrichment from literature
+                </div>
+            </section>
+
+            <!-- SLIDE 4: Challenges -->
+            <section>
+                <h2>Key Challenges</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="metric-box" style="margin-bottom: 20px;">
+                            <h3 style="color: #f44336;">⚠️ Scale</h3>
+                            <ul>
+                                <li>Manual curation impossible</li>
+                                <li>Thousands of papers per day</li>
+                                <li>Rapid knowledge obsolescence</li>
+                            </ul>
+                        </div>
+                        <div class="metric-box">
+                            <h3 style="color: #ff9800;">📚 Accuracy</h3>
+                            <ul>
+                                <li>LLMs need specialized guidance</li>
+                                <li>Domain-specific terminology</li>
+                                <li>Context understanding critical</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="metric-box" style="margin-bottom: 20px;">
+                            <h3 style="color: #f44336;">⚖️ Conflicts</h3>
+                            <ul>
+                                <li>Contradictory findings</li>
+                                <li>Multiple conflicting sources</li>
+                                <li>Need conflict resolution</li>
+                            </ul>
+                        </div>
+                        <div class="metric-box">
+                            <h3 style="color: #ff9800;">✅ Verification</h3>
+                            <ul>
+                                <li>Multi-source validation needed</li>
+                                <li>Cross-reference reliability</li>
+                                <li>Quality assessment challenges</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 5: Why KARMA? -->
             <section>
                 <h2>Why KARMA?</h2>
                 <div class="two-columns">
                     <div class="column">
-                        <h3><span style="color: #f44336;">⚠️ Challenges</span></h3>
+                        <h3><span style="color: #4fc3f7;">🎯 Solution</span></h3>
                         <ul>
-                            <li><strong>Scale</strong> - Manual curation impossible</li>
-                            <li><strong>Accuracy</strong> - LLMs need specialized guidance</li>
-                            <li><strong>Conflicts</strong> - Contradictory findings in literature</li>
-                            <li><strong>Verification</strong> - Multi-source validation needed</li>
+                            <li>Specialized agents for each task</li>
+                            <li>Automated pipeline from paper to KG</li>
+                            <li>Conflict detection and resolution</li>
+                            <li>Multi-source verification</li>
                         </ul>
                     </div>
                     <div class="column">
-                        <h3><span style="color: #4fc3f7;">📊 Impact</span></h3>
+                        <h3><span style="color: #4caf50;">💡 Innovation</span></h3>
                         <ul>
-                            <li><strong>7+ million articles</strong> published annually in biomedical literature</li>
-                            <li>Complex gene-protein-disease relationships</li>
-                            <li>Domain-specific ontologies (UMLS, MeSH, SNOMED)</li>
+                            <li>First multi-agent KG enrichment framework</li>
+                            <li>Domain-specific customization</li>
+                            <li>Scales across multiple domains</li>
+                            <li>Better than single-agent approaches</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- Slide 4: KARMA Architecture Flow -->
+            <!-- SLIDE 6: Architecture Overview -->
             <section>
                 <h2>KARMA Architecture Flow</h2>
                 <div class="figure-container">
@@ -216,202 +318,262 @@
                 </ul>
             </section>
 
-            <!-- Slide 5: KARMA Agents Overview -->
+            <!-- SLIDE 7: Agents Flow Overview -->
             <section>
-                <h2>KARMA Agents Overview</h2>
+                <h2>KARMA Agents Flow</h2>
                 <div style="text-align: center; margin: 40px 0;">
                     <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px;">
-                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
-                            IA
-                        </div>
-                        →
-                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
-                            RA
-                        </div>
-                        →
-                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
-                            SA
-                        </div>
-                        →
-                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
-                            EEA
-                        </div>
-                        →
-                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
-                            REA
-                        </div>
+                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">IA</div>
+                        → <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">RA</div>
+                        → <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">SA</div>
+                        → <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">EEA</div>
+                        → <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">REA</div>
                     </div>
                     <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px; margin-top: 15px;">
-                        →
-                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
-                            SAA
-                        </div>
-                        →
-                        <div class="agent-flow" style="background: rgba(0, 153, 76, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #00994d;">
-                            CRA
-                        </div>
-                        →
-                        <div class="agent-flow" style="background: rgba(255, 152, 0, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #ff9800;">
-                            EA
-                        </div>
-                        →
-                        <div class="agent-flow" style="background: rgba(76, 175, 80, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #4caf50;">
-                            Integration
-                        </div>
+                        → <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">SAA</div>
+                        → <div class="agent-flow" style="background: rgba(0, 153, 76, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #00994d;">CRA</div>
+                        → <div class="agent-flow" style="background: rgba(255, 152, 0, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #ff9800;">EA</div>
+                        → <div class="agent-flow" style="background: rgba(76, 175, 80, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #4caf50;">Integration</div>
                     </div>
                 </div>
             </section>
 
-            <!-- Slide 6: KARMA Agents Part 1 -->
+            <!-- SLIDE 8: Agents Part 1 - Ingestion & Reader -->
             <section>
                 <h2>KARMA Agents: Part 1</h2>
-                <div class="metrics-grid">
+                <div style="margin-top: 40px;">
                     <div class="agent-box">
                         <h3>Ingestion Agents (IA)</h3>
-                        <p>Retrieve and normalize input documents (8.3)</p>
+                        <p>Retrieve and normalize input documents (Section 8.3)</p>
                         <ul>
-                            <li>Multiple formats: LaTeX, HTML, PDF</li>
-                            <li>Extract and structure raw content</li>
+                            <li>Processes multiple formats: LaTeX, HTML, PDF, plain text</li>
+                            <li>Extracts and structures raw content</li>
+                            <li>Handles document metadata and citations</li>
                         </ul>
                     </div>
                     <div class="agent-box">
                         <h3>Reader Agents (RA)</h3>
-                        <p>Parse and segment relevant text sections (8.4)</p>
+                        <p>Parse and segment relevant text sections (Section 8.4)</p>
                         <ul>
-                            <li>Identify key sections (abstract, methods)</li>
-                            <li>Filter irrelevant content</li>
-                        </ul>
-                    </div>
-                    <div class="agent-box">
-                        <h3>Summarizer Agents (SA)</h3>
-                        <p>Condense sections into domain-specific summaries (8.5)</p>
-                        <ul>
-                            <li>Preserve essential information</li>
-                            <li>Reduce context length</li>
+                            <li>Identifies key sections: abstract, methods, results, discussion</li>
+                            <li>Filters irrelevant content (acknowledgements, funding)</li>
+                            <li>Segments text into manageable chunks for downstream processing</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- Slide 7: KARMA Agents Part 2 -->
+            <!-- SLIDE 9: Agents Part 2 - Summarizer & Entity Extraction -->
             <section>
                 <h2>KARMA Agents: Part 2</h2>
-                <div class="metrics-grid">
+                <div style="margin-top: 40px;">
                     <div class="agent-box">
-                        <h3>Entity Extraction Agents (EEA)</h3>
-                        <p>Identify and normalize topic-related entities (8.6)</p>
+                        <h3>Summarizer Agents (SA)</h3>
+                        <p>Condense relevant sections into shorter domain-specific summaries (Section 8.5)</p>
                         <ul>
-                            <li>Genes, proteins, metabolites, diseases</li>
-                            <li>Normalize using standard ontologies</li>
-                            <li>Handle abbreviations and synonyms</li>
+                            <li>Preserves essential information while reducing context length</li>
+                            <li>Domain-aware summarization (genomics, proteomics, metabolomics)</li>
+                            <li>Maintains scientific accuracy and precision</li>
                         </ul>
                     </div>
                     <div class="agent-box">
-                        <h3>Relationship Extraction Agents (REA)</h3>
-                        <p>Infer relationships between entities (8.7)</p>
+                        <h3>Entity Extraction Agents (EEA)</h3>
+                        <p>Identify and normalize topic-related entities (Section 8.6)</p>
                         <ul>
-                            <li>Causal, associative, regulatory links</li>
-                            <li>Interaction types: activate, inhibit, bind, treat</li>
+                            <li>Extracts named entities: genes, proteins, metabolites, diseases</li>
+                            <li>Normalizes entity names using standard ontologies</li>
+                            <li>Handles abbreviations, synonyms, and variations</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 10: Agents Part 3 - Relationship Extraction -->
+            <section>
+                <h2>KARMA Agents: Part 3</h2>
+                <div style="margin-top: 40px;">
+                    <div class="agent-box">
+                        <h3>Relationship Extraction Agents (REA)</h3>
+                        <p>Infer relationships between entities (Section 8.7)</p>
+                        <ul>
+                            <li>Detects causal, associative, and regulatory relationships</li>
+                            <li>Identifies interaction types: activate, inhibit, bind, treat</li>
+                            <li>Links entities with confidence scores</li>
                         </ul>
                     </div>
                     <div class="agent-box">
                         <h3>Schema Alignment Agents (SAA)</h3>
-                        <p>Align entities and relations to KG schemas (8.8)</p>
+                        <p>Align entities and relations to KG schemas (Section 8.8)</p>
                         <ul>
-                            <li>Map to standard KG predicates</li>
-                            <li>Ensure consistency with ontologies</li>
-                            <li>Validate edge types and constraints</li>
+                            <li>Maps extracted knowledge to standard KG predicates</li>
+                            <li>Ensures consistency with existing ontology structures</li>
+                            <li>Validates edge types and constraints</li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- Slide 8: KARMA Agents Part 3 -->
+            <!-- SLIDE 11: Agents Part 4 - Conflict Resolution -->
             <section>
-                <h2>KARMA Agents: Part 3</h2>
-                <div class="two-columns">
+                <h2>KARMA Agents: Part 4</h2>
+                <div class="two-columns" style="margin-top: 40px;">
                     <div class="column">
                         <div class="agent-box" style="background: rgba(0, 153, 76, 0.15); border-left-color: #00994d;">
                             <h3 style="color: #00994d;">Conflict Resolution Agents (CRA)</h3>
-                            <p>Detect and resolve logical inconsistencies (8.9)</p>
+                            <p>Detect and resolve logical inconsistencies with existing knowledge (Section 8.9)</p>
                             <ul>
-                                <li>Identify contradictions between new and existing triples</li>
-                                <li>Weigh evidence quality and source credibility</li>
-                                <li>Make informed integration decisions</li>
+                                <li>Identifies contradictory facts between new and existing triples</li>
+                                <li>Weighs evidence quality and source credibility</li>
+                                <li>Makes informed integration decisions</li>
                             </ul>
                         </div>
                     </div>
                     <div class="column">
-                        <div class="agent-box" style="background: rgba(255, 152, 0, 0.15); border-left-color: #ff9800;">
-                            <h3 style="color: #ff9800;">Evaluator Agents (EA)</h3>
-                            <p>Aggregate verification signals (8.10-8.12)</p>
-                            <ul>
-                                <li>Combine confidence, clarity, relevance scores</li>
-                                <li>Assess novelty and redundancy</li>
-                                <li>Make final acceptance/rejection decisions</li>
-                            </ul>
+                        <div class="code-block" style="font-size: 12px; margin-top: 40px;">
+                            Example Conflict Detection:<br><br>
+                            New: Drug X treats Disease Y<br>
+                            Existing: Drug X causes Disease Y<br><br>
+                            CRA Action:<br>
+                            → Flag as contradiction<br>
+                            → Weigh evidence sources<br>
+                            → Resolve or reject
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Slide 9: Quality Evaluation Framework -->
+            <!-- SLIDE 12: Agents Part 5 - Evaluator -->
             <section>
-                <h2>Quality Evaluation Framework</h2>
-                <p>Comprehensive multi-agent evaluation ensures only high-quality knowledge enriches the KG</p>
+                <h2>KARMA Agents: Part 5</h2>
+                <div style="margin-top: 40px;">
+                    <div class="agent-box">
+                        <h3 style="color: #ff9800;">Evaluator Agents (EA)</h3>
+                        <p>Aggregate multiple verification signals and decide on final integration (Sections 8.10, 8.11, 8.12)</p>
+                        <ul>
+                            <li>Combines confidence, clarity, and relevance scores from upstream agents</li>
+                            <li>Assesses novelty and redundancy</li>
+                            <li>Makes final acceptance/rejection decisions</li>
+                        </ul>
+                    </div>
+                    <div class="metrics-grid" style="margin-top: 20px;">
+                        <div class="metric-box">
+                            <h4 style="color: #4fc3f7; margin: 0 0 10px 0;">Confidence Score</h4>
+                            <p style="font-size: 12px;">Trustworthiness of extraction</p>
+                        </div>
+                        <div class="metric-box">
+                            <h4 style="color: #4caf50; margin: 0 0 10px 0;">Clarity Score</h4>
+                            <p style="font-size: 12px;">Ambiguity of relationship</p>
+                        </div>
+                        <div class="metric-box">
+                            <h4 style="color: #ff9800; margin: 0 0 10px 0;">Relevance Score</h4>
+                            <p style="font-size: 12px;">Domain significance</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 13: Metrics Overview -->
+            <section>
+                <h2>Quality Metrics Overview</h2>
+                <p>Comprehensive framework for evaluating extracted knowledge quality</p>
                 <div class="metrics-grid">
                     <div class="metric-box">
                         <h3><span style="color: #4fc3f7;">📈 Coverage Gain (∆Cov)</span></h3>
                         <p>Number of new entities added to the KG</p>
                         <div class="code-block" style="font-size: 12px;">
-                            Example: Adding BRCA1 gene to breast cancer KG
+                            Formula: |E_new ∩ E_old|
                         </div>
                     </div>
                     <div class="metric-box">
                         <h3><span style="color: #4caf50;">🔗 Connectivity Gain (∆Con)</span></h3>
-                        <p>New relationships between existing entities</p>
+                        <p>Net increase in node degrees across existing entities</p>
                         <div class="code-block" style="font-size: 12px;">
-                            Example: Linking BRCA1 to TP53 via regulatory networks
+                            Formula: Σ[deg_after(v) - deg_before(v)]
                         </div>
                     </div>
                     <div class="metric-box">
-                        <h3><span style="color: #ff9800;">⚖️ Conflict Resolution (RCR)</span></h3>
-                        <p>Detecting contradictory knowledge</p>
+                        <h3><span style="color: #ff9800;">⚖️ Conflict Ratio (RCR)</span></h3>
+                        <p>Fraction of edges removed due to conflicts</p>
                         <div class="code-block" style="font-size: 12px;">
-                            Example: Contradictory drug interactions filtered
+                            Formula: edges_removed / edges_generated
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Slide 10: Experimental Setup -->
+            <!-- SLIDE 14: Metrics Examples -->
             <section>
-                <h2>Experimental Setup</h2>
+                <h2>Metrics with Concrete Examples</h2>
                 <div class="two-columns">
                     <div class="column">
-                        <h3><span style="color: #4fc3f7;">📚 Data Sources</span></h3>
-                        <ul>
-                            <li><strong>Genomics:</strong> 720 papers</li>
-                            <li><strong>Proteomics:</strong> 360 papers</li>
-                            <li><strong>Metabolomics:</strong> 120 papers</li>
-                        </ul>
-                        <div class="metric-card" style="margin-top: 20px;">
-                            <div class="value">1,200</div>
-                            <div class="label">Total Papers<br>from PubMed</div>
+                        <div class="metric-box" style="margin-bottom: 20px;">
+                            <h3 style="color: #4fc3f7;">Coverage Gain</h3>
+                            <p>Adding <strong>BRCA1</strong> gene to breast cancer KG</p>
+                            <p style="font-size: 13px; color: #888; margin-top: 10px;">
+                                Before: 10,000 genes<br>
+                                After: 10,001 genes<br>
+                                ∆Cov = +1
+                            </p>
                         </div>
                     </div>
                     <div class="column">
-                        <h3><span style="color: #ff9800;">🤖 LLM Backbones Tested</span></h3>
-                        <ul>
-                            <li><strong>GLM-4:</strong> 9B params</li>
-                            <li><strong>GPT-4o:</strong> 72.4 MMLU</li>
-                            <li><strong>DeepSeek-v3:</strong> 37B MoE</li>
+                        <div class="metric-box" style="margin-bottom: 20px;">
+                            <h3 style="color: #4caf50;">Connectivity Gain</h3>
+                            <p>Linking <strong>BRCA1</strong> to <strong>TP53</strong> via regulatory networks</p>
+                            <p style="font-size: 13px; color: #888; margin-top: 10px;">
+                                New edges: BRCA1-regulates-TP53<br>
+                                Existing nodes: 2,<br>
+                                ∆Con = +1
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-box" style="margin-top: 20px;">
+                    <h3 style="color: #ff9800;">Conflict Ratio Example</h3>
+                    <p>Detecting contradictory drug interactions: "Warfarin treats stroke" vs "Warfarin causes stroke risk"</p>
+                    <div class="code-block" style="font-size: 12px; margin-top: 10px;">
+                        Generated: 1,000 triples<br>
+                        Conflicting: 157 triples<br>
+                        <strong>RCR = 0.157</strong> (15.7%)
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 15: Additional Metrics -->
+            <section>
+                <h2>Additional Quality Indicators</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3><span style="color: #4caf50;">RLC↑ LLM Correctness</h3>
+                        <p>Hold-out LLM assessment of correctness</p>
+                        <ul style="font-size: 13px;">
+                            <li>Classifies: correct/uncertain/incorrect</li>
+                            <li>Formula: # likely correct / total</li>
+                            <li><strong>Higher is better</strong></li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #4fc3f7;">CQA↑ QA Coherence</h3>
+                        <p>KG traversal testing for answerability</p>
+                        <ul style="font-size: 13px;">
+                            <li>Tests: Can questions be answered?</li>
+                            <li>Formula: plausible / total questions</li>
+                            <li><strong>Higher is better</strong></li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #ff9800;">MCla↑ Average Clarity</h3>
+                        <p>Indicates how unambiguous each relation is</p>
+                        <ul style="font-size: 13px;">
+                            <li>"inhibits" → high clarity</li>
+                            <li>"associated with" → low clarity</li>
+                            <li><strong>Higher is better</strong></li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- Continue with remaining slides in next command -->
+            <!-- Continue with Examples and Results -->
         </div>
     </div>
 
