@@ -435,7 +435,41 @@
                 </div>
             </section>
 
-            <!-- SLIDE 11: Metric Definitions -->
+            <!-- SLIDE 11: Quality Metrics -->
+            <section>
+                <h2>Quality Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3><span style="color: #4fc3f7;">MConf↑ Mean Confidence</span></h3>
+                        <p>Average confidence score from Evaluator Agent</p>
+                        <ul style="font-size: 13px;">
+                            <li>Measures certainty of triple extraction</li>
+                            <li>Range: 0-1 (higher is better)</li>
+                            <li>Balances coverage with reliability</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #4caf50;">MRel↑ Mean Relevance</span></h3>
+                        <p>Average relevance to domain knowledge</p>
+                        <ul style="font-size: 13px;">
+                            <li>Assesses importance of extracted info</li>
+                            <li>Filter out peripheral findings</li>
+                            <li>Focuses on clinically relevant data</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #ff9800;">MCla↑ Mean Clarity</span></h3>
+                        <p>Average clarity/relation specificity</p>
+                        <ul style="font-size: 13px;">
+                            <li>"inhibits" → high (specific)</li>
+                            <li>"associated with" → low (ambiguous)</li>
+                            <li>Stronger relations preferred</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 12: Metric Definitions -->
             <section>
                 <h2>Metric Definitions</h2>
                 <div class="metrics-grid">
@@ -463,9 +497,9 @@
                 </div>
             </section>
 
-            <!-- SLIDE 12: Additional Metrics -->
+            <!-- SLIDE 13: Additional Metrics & Human Evaluation -->
             <section>
-                <h2>Additional Metrics: RLC, CQA, MCla</h2>
+                <h2>Additional Metrics & Human Evaluation</h2>
                 <div class="metrics-grid">
                     <div class="metric-box">
                         <h3><span style="color: #4caf50;">RLC↑ LLM Correctness</span></h3>
@@ -486,18 +520,18 @@
                         </ul>
                     </div>
                     <div class="metric-box">
-                        <h3><span style="color: #ff9800;">MCla↑ Average Clarity</span></h3>
-                        <p>Indicates how unambiguous each relation is</p>
+                        <h3><span style="color: #9c27b0;">👤 HES↑ Human Evaluation Score</span></h3>
+                        <p>Expert-validated correctness assessment</p>
                         <ul style="font-size: 13px;">
-                            <li>"inhibits" → high clarity</li>
-                            <li>"associated with" → low clarity</li>
+                            <li>Domain experts manually review sample</li>
+                            <li>Gold standard for validation</li>
                             <li><strong>Higher is better</strong></li>
                         </ul>
                     </div>
                 </div>
             </section>
 
-            <!-- SLIDE 13: Quality Metrics & Human Evaluation -->
+            <!-- SLIDE 14: Metric Examples -->
             <section>
                 <h2>Quality Metrics & Human Evaluation</h2>
                 <div class="metrics-grid">
@@ -528,16 +562,6 @@
                             <li>Stronger relations preferred</li>
                         </ul>
                     </div>
-                </div>
-                <div class="metric-box" style="margin-top: 20px; background: rgba(156, 39, 176, 0.15); border-left: 4px solid #9c27b0;">
-                    <h3 style="color: #9c27b0;">👤 Human Evaluation Score (HES)↑</h3>
-                    <p>Expert-validated correctness assessment</p>
-                    <ul style="font-size: 14px;">
-                        <li>Domain experts manually review sample triples</li>
-                        <li>Gold standard for validating automated metrics</li>
-                        <li>Provides real-world accuracy measurement</li>
-                        <li><strong>Higher is better</strong> - reflects actual utility</li>
-                    </ul>
                 </div>
             </section>
 
@@ -609,7 +633,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 16: Results Overview -->
+            <!-- SLIDE 16: Metric Examples -->
             <section>
                 <h2>Results Overview</h2>
                 <p><strong>DeepSeek-v3 best-performing model</strong></p>
@@ -619,7 +643,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 17: Genomics Results -->
+            <!-- SLIDE 17: Results Overview -->
             <section>
                 <h2>Genomics Results: DeepSeek-v3</h2>
                 <p><strong>Highest coverage while maintaining accuracy</strong></p>
@@ -639,7 +663,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 18: Proteomics Results -->
+            <!-- SLIDE 18: Genomics Results -->
             <section>
                 <h2>Proteomics Results: DeepSeek-v3</h2>
                 <p><strong>Best QA coherence overall</strong></p>
@@ -659,7 +683,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 19: Metabolomics Results -->
+            <!-- SLIDE 19: Proteomics Results -->
             <section>
                 <h2>Metabolomics Results: DeepSeek-v3</h2>
                 <p><strong>Most challenging but shows impressive extrapolation</strong></p>
@@ -679,7 +703,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 20: Model Comparison -->
+            <!-- SLIDE 20: Metabolomics Results -->
             <section>
                 <h2>Model Comparison</h2>
                 <div class="metrics-grid">
@@ -713,7 +737,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 21: Ablation Study -->
+            <!-- SLIDE 21: Model Comparison -->
             <section>
                 <h2>Ablation Study</h2>
                 <p><strong>Each agent matters for quality</strong></p>
@@ -723,7 +747,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 22: Ablation Details -->
+            <!-- SLIDE 22: Ablation Study -->
             <section>
                 <h2>Ablation Study Details</h2>
                 <div class="metrics-grid">
@@ -763,7 +787,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 23: Key Findings -->
+            <!-- SLIDE 23: Ablation Details -->
             <section>
                 <h2>Key Findings</h2>
                 <div style="margin-top: 40px;">
@@ -786,7 +810,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 24: Limitations -->
+            <!-- SLIDE 24: Key Findings -->
             <section>
                 <h2>Limitations & Challenges</h2>
                 <div class="metrics-grid">
@@ -826,7 +850,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 25: Future Directions -->
+            <!-- SLIDE 25: Limitations -->
             <section>
                 <h2>Future Directions</h2>
                 <div class="two-columns">
@@ -872,7 +896,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 26: Takeaways -->
+            <!-- SLIDE 26: Future Directions -->
             <section>
                 <h2>Takeaways</h2>
                 <div class="metrics-grid">
@@ -903,7 +927,39 @@
                 </div>
             </section>
 
-            <!-- SLIDE 27: Thank You -->
+            <!-- SLIDE 27: Takeaways -->
+            <section>
+                <h2>Takeaways</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3>Multi-Agent Advantage</h3>
+                        <ul>
+                            <li>Specialized agents outperform single models</li>
+                            <li>Conflict resolution improves accuracy</li>
+                            <li>Scalable to multiple domains</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Practical Impact</h3>
+                        <ul>
+                            <li>Automated KG enrichment from literature</li>
+                            <li>Support for clinical decision systems</li>
+                            <li>Foundation for AI-driven research</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Future Potential</h3>
+                        <ul>
+                            <li>Integration with expert feedback loops</li>
+                            <li>Cross-domain knowledge transfer</li>
+                            <li>Enhanced clinical applications</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 28: Thank You -->
+            <section>
             <section>
                 <h1>Thank You!</h1>
                 <h2>Questions?</h2>
