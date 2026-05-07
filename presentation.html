@@ -590,3 +590,438 @@
     </script>
 </body>
 </html>
+
+            <!-- SLIDE 16: Extracted Knowledge Examples -->
+            <section>
+                <h2>Examples: Extracted Knowledge</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3>Genomics</h3>
+                        <p><strong>EGFR variants in lung cancer</strong></p>
+                        <div class="code-block" style="font-size: 12px;">
+                            EGFR --causes--> lung adenocarcinoma<br>
+                            Conf: 0.75 | Rel: 0.40 | Clr: 0.60<br><br>
+                            Drug treatment:<br>
+                            MTX-531 --treats--> HNSCC<br>
+                            Conf: 0.99 | Rel: 0.80 | Clr: 0.50
+                        </div>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Proteomics</h3>
+                        <p><strong>Protein-protein interactions</strong></p>
+                        <div class="code-block" style="font-size: 12px;">
+                            p53 --induces--> apoptosis<br>
+                            Conf: 0.95 | Rel: 0.70 | Clr: 0.85<br><br>
+                            MDM2 --interacts_with--> p53<br>
+                            Conf: 0.95 | Rel: 0.20 | Clr: 0.90
+                        </div>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Metabolomics</h3>
+                        <p><strong>Metabolic pathways</strong></p>
+                        <div class="code-block" style="font-size: 12px;">
+                            G6PD --activates--> NADPH production<br>
+                            Conf: 0.75 | Rel: 0.80 | Clr: 0.50<br><br>
+                            NADPH surge --prevents--> chromosome missegregation<br>
+                            Conf: 0.75 | Rel: 0.80 | Clr: 0.80
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 17: Experimental Setup -->
+            <section>
+                <h2>Experimental Setup</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <h3><span style="color: #4fc3f7;">📚 Data Sources</span></h3>
+                        <ul>
+                            <li><strong>Genomics:</strong> 720 papers from PubMed</li>
+                            <li><strong>Proteomics:</strong> 360 papers from PubMed</li>
+                            <li><strong>Metabolomics:</strong> 120 papers from PubMed</li>
+                        </ul>
+                        <div class="metric-card" style="margin-top: 20px;">
+                            <div class="value">1,200</div>
+                            <div class="label">Total Papers<br>from PubMed</div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <h3><span style="color: #ff9800;">🤖 LLM Backbones Tested</span></h3>
+                        <ul>
+                            <li><strong>GLM-4:</strong> 9B parameters, STEM focus</li>
+                            <li><strong>GPT-4o:</strong> 72.4 MMLU score, multimodal</li>
+                            <li><strong>DeepSeek-v3:</strong> 37B Mixture of Experts (MoE)</li>
+                        </ul>
+                        <div class="highlight-box" style="margin-top: 20px; font-size: 14px;">
+                            <strong>Design:</strong> Each KARMA agent shares same backbone per experiment
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 18: Results - DeepSeek-v3 Overview -->
+            <section>
+                <h2>Results: DeepSeek-v3 Performance Overview</h2>
+                <p><strong>Best-performing model across all domains</strong></p>
+                <div class="table-container">
+                    <img src="images/Table 1: KARMA evaluation metrics across domains and models.png" alt="Table 1: KARMA evaluation metrics">
+                    <div class="figure-caption">Table 1: KARMA evaluation metrics across domains and models</div>
+                </div>
+                <div class="two-columns" style="margin-top: 20px;">
+                    <div class="column">
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
+                            <div class="value">17/24</div>
+                            <div class="label">Best metrics<br>71% overall</div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
+                            <div class="value">38,230</div>
+                            <div class="label">∆Cov Genomics<br>Highest coverage</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 19: Genomics Results -->
+            <section>
+                <h2>Genomics Results: DeepSeek-v3</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50; margin-bottom: 20px;">
+                            <div class="value">38,230</div>
+                            <div class="label">∆Cov↑ Coverage Gain</div>
+                        </div>
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50; margin-bottom: 20px;">
+                            <div class="value">1,765</div>
+                            <div class="label">∆Con↑ Connectivity</div>
+                        </div>
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
+                            <div class="value">0.846</div>
+                            <div class="label">MCon↑ Confidence</div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50; margin-bottom: 20px;">
+                            <div class="value">0.831</div>
+                            <div class="label">RLC↑ Correctness</div>
+                        </div>
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50; margin-bottom: 20px;">
+                            <div class="value">3.9×</div>
+                            <div class="label">vs GPT-4o<br>Coverage</div>
+                        </div>
+                        <div class="code-block" style="font-size: 12px; margin-top: 0;">
+                            Key finding:<br>
+                            Highest coverage with only<br>
+                            5.6% lower correctness
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 20: Proteomics Results -->
+            <section>
+                <h2>Proteomics Results: DeepSeek-v3</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50; margin-bottom: 20px;">
+                            <div class="value">0.845</div>
+                            <div class="label">MCon↑ Confidence</div>
+                        </div>
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50; margin-bottom: 20px;">
+                            <div class="value">1.468</div>
+                            <div class="label">∆Con↑ Connectivity</div>
+                        </div>
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
+                            <div class="value">0.617</div>
+                            <div class="label">CQA↑ QA Coherence</div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <h3 style="color: #4caf50; margin-top: 0;">Proteomics Strengths</h3>
+                        <ul>
+                            <li><strong>Best overall:</strong> DeepSeek-v3 across most metrics</li>
+                            <li><strong>19.1% higher</strong> coverage than GPT-4o</li>
+                            <li><strong>Best-in-class</strong> QA coherence</li>
+                        </ul>
+                        <div class="highlight-box" style="margin-top: 20px; font-size: 13px;">
+                            <strong>Complex protein networks</strong> require understanding of activation/inhibition relationships
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 21: Metabolomics Results -->
+            <section>
+                <h2>Metabolomics Results: DeepSeek-v3</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50; margin-bottom: 20px;">
+                            <div class="value">5,840</div>
+                            <div class="label">∆Cov↑ Coverage Gain</div>
+                        </div>
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50; margin-bottom: 20px;">
+                            <div class="value">1,752</div>
+                            <div class="label">∆Con↑ Connectivity</div>
+                        </div>
+                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
+                            <div class="value">127%</div>
+                            <div class="label">vs GPT-4o<br>Connectivity</div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <h3 style="color: #ff9800; margin-top: 0;">Most Challenging Domain</h3>
+                        <ul>
+                            <li><strong>12% lower</strong> QA coherence vs other domains</li>
+                            <li><strong>Uniquely extrapolates</strong> from limited data</li>
+                            <li><strong>Sparse relationships:</strong> Rare metabolic pathways</li>
+                        </ul>
+                        <div class="highlight-box" style="margin-top: 20px; font-size: 13px;">
+                            <strong>Metabolomics challenge:</strong> Sparse and novel relationships make this domain most difficult
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 22: Model Comparison Overview -->
+            <section>
+                <h2>Model Comparison: Overview</h2>
+                <p><strong>Performance across GLM-4, GPT-4o, and DeepSeek-v3</strong></p>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3><span style="color: #4caf50;">🏆 DeepSeek-v3</span></h3>
+                        <p><strong>Best overall (71% metrics)</strong></p>
+                        <ul style="font-size: 13px;">
+                            <li>3.9× higher coverage than GPT-4o</li>
+                            <li>Only 5.6% lower correctness</li>
+                            <li>Best in 17/24 metrics</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #ff9800;">🔧 GPT-4o</span></h3>
+                        <p><strong>Highest correctness</strong></p>
+                        <ul style="font-size: 13px;">
+                            <li>Best RLC correctness score</li>
+                            <li>Lower coverage than DeepSeek</li>
+                            <li>Best for precision-critical tasks</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #2196f3;">🧩 GLM-4</span></h3>
+                        <p><strong>Domain specialist</strong></p>
+                        <ul style="font-size: 13px;">
+                            <li>Best QA coherence in metabolomics</li>
+                            <li>Competitive in coverage</li>
+                            <li>Last 9B parameter model</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 23: Ablation Study Results -->
+            <section>
+                <h2>Ablation Study: Impact of Each Agent</h2>
+                <p><strong>Removing individual agents impacts overall quality</strong></p>
+                <div class="table-container">
+                    <img src="images/Table 2: Ablation study results for KARMA.png" alt="Table 2: Ablation study results">
+                    <div class="figure-caption">Table 2: Ablation study comparing KARMA with and without key agents across all domains</div>
+                </div>
+            </section>
+
+            <!-- SLIDE 24: Ablation Details -->
+            <section>
+                <h2>Ablation Study: Key Findings</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3><span style="color: #f44336;">Without Summarizer</span></h3>
+                        <div class="code-block" style="font-size: 14px;">
+                            Quality drops <strong>-22.9%</strong><br>
+                            (0.612 → 0.472)
+                        </div>
+                        <ul style="font-size: 13px; margin-top: 10px;">
+                            <li>Raw 1000-word vs 100-word summaries</li>
+                            <li>Unfiltered text introduces noise</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #ff9800;">Without Conflict Resolution</span></h3>
+                        <div class="code-block" style="font-size: 14px;">
+                            Correctness drops <strong>-4.9%</strong><br>
+                            (0.831 → 0.790)
+                        </div>
+                        <ul style="font-size: 13px; margin-top: 10px;">
+                            <li>Contradictory interactions not detected</li>
+                            <li>Conflicting edges not removed</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #f44336;">Without Evaluator</span></h3>
+                        <div class="code-block" style="font-size: 14px;">
+                            Usability drops <strong>-9.7%</strong><br>
+                            (0.668 → 0.603)
+                        </div>
+                        <ul style="font-size: 13px; margin-top: 10px;">
+                            <li>Low-confidence triples accepted</li>
+                            <li>Affects answer coherence</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 25: Key Findings -->
+            <section>
+                <h2>Key Findings</h2>
+                <div style="margin-top: 40px;">
+                    <div class="finding-box" style="background: rgba(0, 153, 76, 0.1); border-left: 4px solid #009933;">
+                        <h3 style="color: #009933; margin: 0 0 10px 0;">1. Multi-agent outperforms single-agent</h3>
+                        <p style="font-size: 15px; margin: 0;"><strong>All metrics improve</strong> with specialized agents vs single LLM</p>
+                    </div>
+                    <div class="finding-box" style="background: rgba(0, 102, 204, 0.1); border-left: 4px solid #0066cc;">
+                        <h3 style="color: #0066cc; margin: 0 0 10px 0;">2. Domain-specific performance varies</h3>
+                        <p style="font-size: 15px; margin: 0;"><strong>Genomics:</strong> Largest scale → <strong>Metabolomics:</strong> Most challenging</p>
+                    </div>
+                    <div class="finding-box" style="background: rgba(255, 152, 0, 0.1); border-left: 4px solid #ff9800;">
+                        <h3 style="color: #ff9800; margin: 0 0 10px 0;">3. LLM backbone matters significantly</h3>
+                        <p style="font-size: 15px; margin: 0;"><strong>DeepSeek-v3</strong> achieves best balance (71% best metrics)</p>
+                    </div>
+                    <div class="finding-box" style="background: rgba(244, 67, 54, 0.1); border-left: 4px solid #f44336;">
+                        <h3 style="color: #f44336; margin: 0 0 10px 0;">4. Conflict resolution critical</h3>
+                        <p style="font-size: 15px; margin: 0;"><strong>4.6%-14.4% accuracy improvement</strong> with CRA active</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 26: Limitations -->
+            <section>
+                <h2>Limitations & Challenges</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3><span style="color: #ff9800;">⚠️ Validation</span></h3>
+                        <ul style="font-size: 14px;">
+                            <li>Primarily LLM-based metrics</li>
+                            <li>Limited human expert validation</li>
+                            <li>Need ground truth datasets</li>
+                        </ul>
+                        <div style="margin-top: 10px; padding: 10px; background: rgba(255, 152, 0, 0.2); border-radius: 4px; font-size: 12px;">
+                            <strong>Impact:</strong> May overestimate performance
+                        </div>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #f44336;">📊 Domain Variation</span></h3>
+                        <ul style="font-size: 14px;">
+                            <li>Metabolomics: 12% lower QA coherence</li>
+                            <li>Sparse relationships challenging</li>
+                            <li>Novel pathways difficult to model</li>
+                        </ul>
+                        <div style="margin-top: 10px; padding: 10px; background: rgba(244, 67, 54, 0.2); border-radius: 4px; font-size: 12px;">
+                            <strong>Example:</strong> Rare metabolic compounds lack training data
+                        </div>
+                    </div>
+                    <div class="metric-box">
+                        <h3><span style="color: #9c27b0;">💰 Cost & Scalability</span></h3>
+                        <ul style="font-size: 14px;">
+                            <li>Processing time increases with complexity</li>
+                            <li>Large corpora need compute resources</li>
+                            <li>Clinical threshold: expert verification</li>
+                        </ul>
+                        <div style="margin-top: 10px; padding: 10px; background: rgba(156, 39, 176, 0.2); border-radius: 4px; font-size: 12px;">
+                            <strong>Challenge:</strong> Not yet production-ready
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 27: Future Directions -->
+            <section>
+                <h2>Future Directions</h2>
+                <div class="two-columns" style="margin-top: 40px;">
+                    <div class="column">
+                        <div class="metric-box" style="margin-bottom: 20px;">
+                            <h3><span style="color: #4caf50;">✓ Hybrid Approaches</span></h3>
+                            <ul style="font-size: 14px;">
+                                <li>Neuro-symbolic integration</li>
+                                <li>Combining LLMs with rule-based systems</li>
+                            </ul>
+                        </div>
+                        <div class="metric-box" style="margin-bottom: 20px;">
+                            <h3><span style="color: #4fc3f7;">🔄 Coordination</span></h3>
+                            <ul style="font-size: 14px;">
+                                <li>Optimized agent protocols</li>
+                                <li>Dynamic agent selection</li>
+                            </ul>
+                        </div>
+                        <div class="metric-box">
+                            <h3><span style="color: #ff9800;">🎯 Fine-tuning</span></h3>
+                            <ul style="font-size: 14px;">
+                                <li>Domain-specific training</li>
+                                <li>Custom agent specialization</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="metric-box" style="margin-bottom: 20px;">
+                            <h3><span style="color: #9c27b0;">👥 Expert Feedback</span></h3>
+                            <ul style="font-size: 14px;">
+                                <li>Real-time integration</li>
+                                <li>Human-in-the-loop validation</li>
+                            </ul>
+                        </div>
+                        <div class="metric-box">
+                            <h3><span style="color: #f44336;">🌐 Cross-Domain</span></h3>
+                            <ul style="font-size: 14px;">
+                                <li>Knowledge transfer</li>
+                                <li>Multi-ontology alignment</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 28: Takeaways -->
+            <section>
+                <h2>Takeaways</h2>
+                <div class="two-columns">
+                    <div class="metric-box">
+                        <h3>Multi-Agent Advantage</h3>
+                        <ul>
+                            <li>Specialized agents outperform single models</li>
+                            <li>Conflict resolution improves accuracy</li>
+                            <li>Scalable to multiple domains</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Practical Impact</h3>
+                        <ul>
+                            <li>Automated KG enrichment from literature</li>
+                            <li>Support for clinical decision systems</li>
+                            <li>Foundation for AI-driven research</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLIDE 29: Thank You -->
+            <section>
+                <h1>Thank You!</h1>
+                <h2>Questions?</h2>
+                <div style="margin-top: 50px;">
+                    <p style="font-size: 16px; color: #999;">Paper: "KARMA: Knowledge Augmentation Framework with Robust Multi-agent Architecture"</p>
+                    <p style="font-size: 14px; color: #666; margin-top: 20px;">Evaluation across genomics, proteomics, and metabolomics domains using GLM-4, GPT-4o, and DeepSeek-v3 backbones.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="node_modules/reveal.js/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            transition: 'slide',
+            slideNumber: true
+        });
+    </script>
+</body>
+</html>
