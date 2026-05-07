@@ -598,25 +598,25 @@
                 <div class="metrics-grid">
                     <div class="metric-box">
                         <h3>Genomics</h3>
-                        <p><strong>EGFR variants in lung cancer</strong></p>
+                        <p><strong>Gene-disease and drug relationships</strong></p>
                         <div class="code-block" style="font-size: 12px;">
                             EGFR --causes--> lung adenocarcinoma<br>
-                            Conf: 0.75 | Rel: 0.40 | Clr: 0.60<br><br>
+                            MConf: 0.75 | MRel: 0.40 | MCla: 0.60<br><br>
 
                             Drug treatment:<br>
                             MTX-531 --treats--> HNSCC<br>
-                            Conf: 0.99 | Rel: 0.80 | Clr: 0.50
+                            MConf: 0.99 | MRel: 0.80 | MCla: 0.50
                         </div>
                     </div>
                     <div class="metric-box">
                         <h3>Proteomics</h3>
-                        <p><strong>Protein-protein interactions</strong></p>
+                        <p><strong>Protein interactions and functions</strong></p>
                         <div class="code-block" style="font-size: 12px;">
                             p53 --induces--> apoptosis<br>
-                            Conf: 0.95 | Rel: 0.70 | Clr: 0.85<br><br>
+                            MConf: 0.95 | MRel: 0.70 | MCla: 0.85<br><br>
 
                             MDM2 --interacts_with--> p53<br>
-                            Conf: 0.95 | Rel: 0.20 | Clr: 0.90
+                            MConf: 0.95 | MRel: 0.20 | MCla: 0.90
                         </div>
                     </div>
                     <div class="metric-box">
@@ -624,16 +624,16 @@
                         <p><strong>Metabolic pathways</strong></p>
                         <div class="code-block" style="font-size: 12px;">
                             G6PD --activates--> NADPH production<br>
-                            Conf: 0.75 | Rel: 0.80 | Clr: 0.50<br><br>
+                            MConf: 0.75 | MRel: 0.80 | MCla: 0.50<br><br>
 
-                            NADPH surge --prevents--> chromosome missegregation<br>
-                            Conf: 0.75 | Rel: 0.80 | Clr: 0.80
+                            NADPH --prevents--> chromosome missegregation<br>
+                            MConf: 0.75 | MRel: 0.80 | MCla: 0.80
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- SLIDE 16: Metric Examples -->
+            <!-- SLIDE 16: Results Overview -->
             <section>
                 <h2>Results Overview</h2>
                 <p><strong>DeepSeek-v3 best-performing model</strong></p>
@@ -643,47 +643,27 @@
                 </div>
             </section>
 
-            <!-- SLIDE 17: Results Overview -->
-            <section>
-                <h2>Genomics Results: DeepSeek-v3</h2>
-                <p><strong>Highest coverage while maintaining accuracy</strong></p>
-                <div class="metrics-grid">
-                    <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
-                        <div class="value">38,230</div>
-                        <div class="label">∆Cov↑ Coverage Gain</div>
-                    </div>
-                    <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
-                        <div class="value">0.831</div>
-                        <div class="label">RLC↑ Correctness</div>
-                    </div>
-                    <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
-                        <div class="value">3.9×</div>
-                        <div class="label">vs GPT-4o<br>Coverage</div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SLIDE 18: Genomics Results -->
+            <!-- SLIDE 17: Genomics Results -->
             <section>
                 <h2>Proteomics Results: DeepSeek-v3</h2>
                 <p><strong>Best QA coherence overall</strong></p>
                 <div class="metrics-grid">
                     <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
                         <div class="value">0.845</div>
-                        <div class="label">MCon↑ Confidence</div>
+                        <div class="label">MConf↑ Confidence</div>
                     </div>
                     <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
-                        <div class="value">1.468</div>
+                        <div class="value">0.724</div>
                         <div class="label">∆Con↑ Connectivity</div>
                     </div>
                     <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
-                        <div class="value">0.617</div>
+                        <div class="value">0.597</div>
                         <div class="label">CQA↑ QA Coherence</div>
                     </div>
                 </div>
             </section>
 
-            <!-- SLIDE 19: Proteomics Results -->
+            <!-- SLIDE 18: Proteomics Results -->
             <section>
                 <h2>Metabolomics Results: DeepSeek-v3</h2>
                 <p><strong>Most challenging but shows impressive extrapolation</strong></p>
@@ -703,7 +683,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 20: Metabolomics Results -->
+            <!-- SLIDE 19: Metabolomics Results -->
             <section>
                 <h2>Model Comparison</h2>
                 <div class="metrics-grid">
@@ -737,7 +717,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 21: Model Comparison -->
+            <!-- SLIDE 20: Model Comparison -->
             <section>
                 <h2>Ablation Study</h2>
                 <p><strong>Each agent matters for quality</strong></p>
@@ -747,7 +727,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 22: Ablation Study -->
+            <!-- SLIDE 21: Ablation Study -->
             <section>
                 <h2>Ablation Study Details</h2>
                 <div class="metrics-grid">
@@ -787,7 +767,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 23: Ablation Details -->
+            <!-- SLIDE 22: Ablation Details -->
             <section>
                 <h2>Key Findings</h2>
                 <div style="margin-top: 40px;">
@@ -810,7 +790,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 24: Key Findings -->
+            <!-- SLIDE 23: Key Findings -->
             <section>
                 <h2>Limitations & Challenges</h2>
                 <div class="metrics-grid">
@@ -850,7 +830,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 25: Limitations -->
+            <!-- SLIDE 24: Limitations -->
             <section>
                 <h2>Future Directions</h2>
                 <div class="two-columns">
@@ -896,7 +876,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 26: Future Directions -->
+            <!-- SLIDE 25: Future Directions -->
             <section>
                 <h2>Takeaways</h2>
                 <div class="metrics-grid">
@@ -927,7 +907,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 27: Takeaways -->
+            <!-- SLIDE 26: Takeaways -->
             <section>
                 <h2>Takeaways</h2>
                 <div class="metrics-grid">
@@ -958,7 +938,7 @@
                 </div>
             </section>
 
-            <!-- SLIDE 28: Thank You -->
+            <!-- SLIDE 27: Thank You -->
             <section>
             <section>
                 <h1>Thank You!</h1>
