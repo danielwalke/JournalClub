@@ -83,21 +83,23 @@
         }
         .agent-box {
             background: rgba(0, 102, 204, 0.15);
-            padding: 15px;
-            border-radius: 8px;
-            border: 2px solid #0066cc;
-            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #0066cc;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
         }
         .agent-box h3 {
             color: #0066cc;
-            font-size: 18px;
-            margin-bottom: 10px;
+            font-size: 20px;
+            margin-bottom: 8px;
             margin-top: 0;
         }
         .agent-box p {
-            font-size: 13px;
-            color: #999;
-            margin-bottom: 10px;
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 12px;
+            margin-top: 0;
         }
         .agent-box ul {
             font-size: 13px;
@@ -140,6 +142,11 @@
             max-height: 450px;
             border-radius: 5px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .finding-box {
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
         }
     </style>
 </head>
@@ -209,93 +216,146 @@
                 </ul>
             </section>
 
-            <!-- Slide 5a: KARMA Agents Part 1 -->
+            <!-- Slide 5: KARMA Agents Overview -->
             <section>
-                <h2>KARMA Agents: Part 1</h2>
-                <div class="two-columns">
-                    <div class="column">
-                        <div class="agent-box">
-                            <h3>Ingestion Agents (IA)</h3>
-                            <p>Retrieve and normalize input documents (8.3)</p>
-                            <ul>
-                                <li>Multiple formats: LaTeX, HTML, PDF</li>
-                                <li>Extract and structure raw content</li>
-                            </ul>
+                <h2>KARMA Agents Overview</h2>
+                <div style="text-align: center; margin: 40px 0;">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px;">
+                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
+                            IA
                         </div>
-                        <div class="agent-box">
-                            <h3>Reader Agents (RA)</h3>
-                            <p>Parse and segment relevant text sections (8.4)</p>
-                            <ul>
-                                <li>Identify key sections (abstract, methods)</li>
-                                <li>Filter irrelevant content</li>
-                            </ul>
+                        →
+                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
+                            RA
                         </div>
-                        <div class="agent-box">
-                            <h3>Summarizer Agents (SA)</h3>
-                            <p>Condense sections into domain-specific summaries (8.5)</p>
-                            <ul>
-                                <li>Preserve essential information</li>
-                                <li>Reduce context length</li>
-                            </ul>
+                        →
+                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
+                            SA
+                        </div>
+                        →
+                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
+                            EEA
+                        </div>
+                        →
+                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
+                            REA
                         </div>
                     </div>
-                    <div class="column">
-                        <div class="agent-box">
-                            <h3>Entity Extraction Agents (EEA)</h3>
-                            <p>Identify and normalize topic-related entities (8.6)</p>
-                            <ul>
-                                <li>Genes, proteins, metabolites, diseases</li>
-                                <li>Normalize using standard ontologies</li>
-                                <li>Handle abbreviations and synonyms</li>
-                            </ul>
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px; margin-top: 15px;">
+                        →
+                        <div class="agent-flow" style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">
+                            SAA
                         </div>
-                        <div class="agent-box">
-                            <h3>Relationship Extraction Agents (REA)</h3>
-                            <p>Infer relationships between entities (8.7)</p>
-                            <ul>
-                                <li>Causal, associative, regulatory links</li>
-                                <li>Interaction types: activate, inhibit, bind, treat</li>
-                            </ul>
+                        →
+                        <div class="agent-flow" style="background: rgba(0, 153, 76, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #00994d;">
+                            CRA
+                        </div>
+                        →
+                        <div class="agent-flow" style="background: rgba(255, 152, 0, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #ff9800;">
+                            EA
+                        </div>
+                        →
+                        <div class="agent-flow" style="background: rgba(76, 175, 80, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #4caf50;">
+                            Integration
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Slide 5b: KARMA Agents Part 2 -->
+            <!-- Slide 6: KARMA Agents Part 1 -->
+            <section>
+                <h2>KARMA Agents: Part 1</h2>
+                <div class="metrics-grid">
+                    <div class="agent-box">
+                        <h3>Ingestion Agents (IA)</h3>
+                        <p>Retrieve and normalize input documents (8.3)</p>
+                        <ul>
+                            <li>Multiple formats: LaTeX, HTML, PDF</li>
+                            <li>Extract and structure raw content</li>
+                        </ul>
+                    </div>
+                    <div class="agent-box">
+                        <h3>Reader Agents (RA)</h3>
+                        <p>Parse and segment relevant text sections (8.4)</p>
+                        <ul>
+                            <li>Identify key sections (abstract, methods)</li>
+                            <li>Filter irrelevant content</li>
+                        </ul>
+                    </div>
+                    <div class="agent-box">
+                        <h3>Summarizer Agents (SA)</h3>
+                        <p>Condense sections into domain-specific summaries (8.5)</p>
+                        <ul>
+                            <li>Preserve essential information</li>
+                            <li>Reduce context length</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Slide 7: KARMA Agents Part 2 -->
             <section>
                 <h2>KARMA Agents: Part 2</h2>
                 <div class="metrics-grid">
-                    <div style="background: rgba(0, 102, 204, 0.15); padding: 15px; border-radius: 8px; border: 2px solid #0066cc;">
+                    <div class="agent-box">
+                        <h3>Entity Extraction Agents (EEA)</h3>
+                        <p>Identify and normalize topic-related entities (8.6)</p>
+                        <ul>
+                            <li>Genes, proteins, metabolites, diseases</li>
+                            <li>Normalize using standard ontologies</li>
+                            <li>Handle abbreviations and synonyms</li>
+                        </ul>
+                    </div>
+                    <div class="agent-box">
+                        <h3>Relationship Extraction Agents (REA)</h3>
+                        <p>Infer relationships between entities (8.7)</p>
+                        <ul>
+                            <li>Causal, associative, regulatory links</li>
+                            <li>Interaction types: activate, inhibit, bind, treat</li>
+                        </ul>
+                    </div>
+                    <div class="agent-box">
                         <h3>Schema Alignment Agents (SAA)</h3>
-                        <p style="font-size: 13px; color: #999;">Align entities and relations to KG schemas (8.8)</p>
-                        <ul style="font-size: 13px; margin-left: 20px;">
+                        <p>Align entities and relations to KG schemas (8.8)</p>
+                        <ul>
                             <li>Map to standard KG predicates</li>
                             <li>Ensure consistency with ontologies</li>
                             <li>Validate edge types and constraints</li>
                         </ul>
                     </div>
-                    <div style="background: rgba(0, 153, 76, 0.15); padding: 15px; border-radius: 8px; border: 2px solid #00994d;">
-                        <h3>Conflict Resolution Agents (CRA)</h3>
-                        <p style="font-size: 13px; color: #999;">Detect and resolve logical inconsistencies (8.9)</p>
-                        <ul style="font-size: 13px; margin-left: 20px;">
-                            <li>Identify contradictions between new and existing triples</li>
-                            <li>Weigh evidence quality and source credibility</li>
-                            <li>Make informed integration decisions</li>
-                        </ul>
+                </div>
+            </section>
+
+            <!-- Slide 8: KARMA Agents Part 3 -->
+            <section>
+                <h2>KARMA Agents: Part 3</h2>
+                <div class="two-columns">
+                    <div class="column">
+                        <div class="agent-box" style="background: rgba(0, 153, 76, 0.15); border-left-color: #00994d;">
+                            <h3 style="color: #00994d;">Conflict Resolution Agents (CRA)</h3>
+                            <p>Detect and resolve logical inconsistencies (8.9)</p>
+                            <ul>
+                                <li>Identify contradictions between new and existing triples</li>
+                                <li>Weigh evidence quality and source credibility</li>
+                                <li>Make informed integration decisions</li>
+                            </ul>
+                        </div>
                     </div>
-                    <div style="background: rgba(255, 152, 0, 0.15); padding: 15px; border-radius: 8px; border: 2px solid #ff9800;">
-                        <h3>Evaluator Agents (EA)</h3>
-                        <p style="font-size: 13px; color: #999;">Aggregate verification signals (8.10-8.12)</p>
-                        <ul style="font-size: 13px; margin-left: 20px;">
-                            <li>Combine confidence, clarity, relevance scores</li>
-                            <li>Assess novelty and redundancy</li>
-                            <li>Make final acceptance/rejection decisions</li>
-                        </ul>
+                    <div class="column">
+                        <div class="agent-box" style="background: rgba(255, 152, 0, 0.15); border-left-color: #ff9800;">
+                            <h3 style="color: #ff9800;">Evaluator Agents (EA)</h3>
+                            <p>Aggregate verification signals (8.10-8.12)</p>
+                            <ul>
+                                <li>Combine confidence, clarity, relevance scores</li>
+                                <li>Assess novelty and redundancy</li>
+                                <li>Make final acceptance/rejection decisions</li>
+                            </ul>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Slide 6: Quality Evaluation Framework -->
+            <!-- Slide 9: Quality Evaluation Framework -->
             <section>
                 <h2>Quality Evaluation Framework</h2>
                 <p>Comprehensive multi-agent evaluation ensures only high-quality knowledge enriches the KG</p>
@@ -324,7 +384,7 @@
                 </div>
             </section>
 
-            <!-- Slide 7: Experimental Setup -->
+            <!-- Slide 10: Experimental Setup -->
             <section>
                 <h2>Experimental Setup</h2>
                 <div class="two-columns">
@@ -351,271 +411,7 @@
                 </div>
             </section>
 
-            <!-- Slide 8: Examples: Extracted Knowledge -->
-            <section>
-                <h2>Examples: Extracted Knowledge</h2>
-                <div class="metrics-grid">
-                    <div class="metric-box">
-                        <h3>Genomics</h3>
-                        <p><strong>EGFR variants in lung cancer</strong></p>
-                        <div class="code-block" style="font-size: 12px;">
-                            EGFR --causes--> lung adenocarcinoma<br>
-                            Conf: 0.75 | Rel: 0.40 | Clr: 0.60<br><br>
-                            Drug treatment:<br>
-                            MTX-531 --treats--> HNSCC<br>
-                            Conf: 0.99 | Rel: 0.80 | Clr: 0.50
-                        </div>
-                    </div>
-                    <div class="metric-box">
-                        <h3>Proteomics</h3>
-                        <p><strong>Protein-protein interactions</strong></p>
-                        <div class="code-block" style="font-size: 12px;">
-                            p53 --induces--> apoptosis<br>
-                            Conf: 0.95 | Rel: 0.70 | Clr: 0.85<br><br>
-                            MDM2 --interacts_with--> p53<br>
-                            Conf: 0.95 | Rel: 0.20 | Clr: 0.90
-                        </div>
-                    </div>
-                    <div class="metric-box">
-                        <h3>Metabolomics</h3>
-                        <p><strong>Metabolic pathways</strong></p>
-                        <div class="code-block" style="font-size: 12px;">
-                            G6PD --activates--> NADPH production<br>
-                            Conf: 0.75 | Rel: 0.80 | Clr: 0.50<br><br>
-                            NADPH surge --prevents--> chromosome missegregation<br>
-                            Conf: 0.75 | Rel: 0.80 | Clr: 0.80
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 9: Results - DeepSeek-v3 Performance -->
-            <section>
-                <h2>Results: DeepSeek-v3 Performance</h2>
-                <p><strong>Best-performing model across all domains</strong></p>
-                <div class="table-container">
-                    <img src="images/Table 1: KARMA evaluation metrics across domains and models.png" alt="Table 1: KARMA evaluation metrics">
-                    <div class="figure-caption">Table 1: KARMA evaluation metrics across domains and models</div>
-                </div>
-                <div class="two-columns" style="margin-top: 20px;">
-                    <div class="column">
-                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
-                            <div class="value">38,230</div>
-                            <div class="label">∆Cov↑ Genomics<br><small>3.9× vs GPT-4o</small></div>
-                        </div>
-                    </div>
-                    <div class="column">
-                        <div class="metric-card" style="background: rgba(76, 175, 80, 0.15); border-color: #4caf50;">
-                            <div class="value">0.831</div>
-                            <div class="label">RLC↑ Genomics<br><small>5.6% below GPT-4o</small></div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 10: Model Comparison -->
-            <section>
-                <h2>Model Comparison</h2>
-                <p><strong>DeepSeek-v3 achieves best overall performance</strong></p>
-                <div class="two-columns" style="margin-top: 30px;">
-                    <div class="column">
-                        <div class="metric-box">
-                            <h3><span style="color: #4caf50;">🏆 DeepSeek-v3</span></h3>
-                            <p><strong>Best overall performance</strong></p>
-                            <ul style="font-size: 14px;">
-                                <li><strong>Coverage:</strong> 3.9× higher than GPT-4o</li>
-                                <li><strong>Correctness:</strong> Only 5.6% lower</li>
-                                <li>Best in <strong>17/24 metrics</strong> (71%)</li>
-                                <li>Optimal for large-scale KG enrichment</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="column">
-                        <div class="metric-box" style="border-color: #ff9800;">
-                            <h3><span style="color: #ff9800;">🔧 GPT-4o</span></h3>
-                            <p><strong>Highest correctness</strong></p>
-                            <ul style="font-size: 14px;">
-                                <li><strong>RLC:</strong> Best LLM correctness score</li>
-                                <li>Lower coverage than DeepSeek</li>
-                                <li>Best for precision-critical tasks</li>
-                            </ul>
-                        </div>
-                        <div class="metric-box" style="border-color: #2196f3; margin-top: 20px;">
-                            <h3><span style="color: #2196f3;">🧩 GLM-4</span></h3>
-                            <p><strong>Domain specialist</strong></p>
-                            <ul style="font-size: 14px;">
-                                <li>Best QA coherence in metabolomics</li>
-                                <li>Competitive in coverage</li>
-                                <li>Last 9B parameter model</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 11: Ablation Study -->
-            <section>
-                <h2>Ablation Study: Each Agent Matters</h2>
-                <p><strong>Removing individual agents impacts overall quality</strong></p>
-                <div class="table-container">
-                    <img src="images/Table 2: Ablation study results for KARMA.png" alt="Table 2: Ablation study results">
-                    <div class="figure-caption">Table 2: Ablation study comparing KARMA with and without key agents across all domains</div>
-                </div>
-                <div class="metrics-grid" style="margin-top: 20px;">
-                    <div class="metric-box">
-                        <h3><span style="color: #f44336;">Without Summarizer</span></h3>
-                        <div class="code-block" style="font-size: 14px;">
-                            Quality drops <strong>-22.9%</strong><br>
-                            (0.612 → 0.472)
-                        </div>
-                        <ul style="font-size: 14px; margin-top: 10px;">
-                            <li>Raw 1000-word sections vs 100-word summaries</li>
-                            <li>Unfiltered text introduces noise</li>
-                        </ul>
-                    </div>
-                    <div class="metric-box">
-                        <h3><span style="color: #ff9800;">Without Conflict Resolution</span></h3>
-                        <div class="code-block" style="font-size: 14px;">
-                            Correctness drops <strong>-4.9%</strong><br>
-                            (0.831 → 0.790)
-                        </div>
-                        <ul style="font-size: 14px; margin-top: 10px;">
-                            <li>Contradictory drug interactions not detected</li>
-                            <li>Conflicting edges not removed</li>
-                        </ul>
-                    </div>
-                    <div class="metric-box">
-                        <h3><span style="color: #f44336;">Without Evaluator</span></h3>
-                        <div class="code-block" style="font-size: 14px;">
-                            Usability drops <strong>-9.7%</strong><br>
-                            (0.668 → 0.603)
-                        </div>
-                        <ul style="font-size: 14px; margin-top: 10px;">
-                            <li>Low-confidence triples accepted without proper scoring</li>
-                            <li>Affects answer coherence</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 12: Key Findings -->
-            <section>
-                <h2>Key Findings</h2>
-                <div style="margin-top: 40px;">
-                    <div style="margin-bottom: 30px; padding: 20px; background: rgba(0, 153, 76, 0.1); border-left: 4px solid #009933; border-radius: 4px;">
-                        <h3 style="color: #009933; margin-bottom: 10px;">1. Multi-agent outperforms single-agent</h3>
-                        <p style="font-size: 16px; margin: 0;"><strong>All metrics improve</strong> with specialized agents vs single LLM</p>
-                    </div>
-                    <div style="margin-bottom: 30px; padding: 20px; background: rgba(0, 102, 204, 0.1); border-left: 4px solid #0066cc; border-radius: 4px;">
-                        <h3 style="color: #0066cc; margin-bottom: 10px;">2. Domain-specific performance varies</h3>
-                        <p style="font-size: 16px; margin: 0;"><strong>Genomics:</strong> Largest scale → <strong>Metabolomics:</strong> Most challenging</p>
-                    </div>
-                    <div style="margin-bottom: 30px; padding: 20px; background: rgba(255, 152, 0, 0.1); border-left: 4px solid #ff9800; border-radius: 4px;">
-                        <h3 style="color: #ff9800; margin-bottom: 10px;">3. LLM backbone matters significantly</h3>
-                        <p style="font-size: 16px; margin: 0;"><strong>DeepSeek-v3</strong> achieves best balance (71% best metrics)</p>
-                    </div>
-                    <div style="margin-bottom: 30px; padding: 20px; background: rgba(244, 67, 54, 0.1); border-left: 4px solid #f44336; border-radius: 4px;">
-                        <h3 style="color: #f44336; margin-bottom: 10px;">4. Conflict resolution critical</h3>
-                        <p style="font-size: 16px; margin: 0;"><strong>4.6%-14.4% accuracy improvement</strong> with CRA active</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 13: Limitations -->
-            <section>
-                <h2>Limitations & Challenges</h2>
-                <div class="metrics-grid">
-                    <div class="metric-box" style="border-color: #ff9800; background: rgba(255, 152, 0, 0.1);">
-                        <h3><span style="color: #ff9800;">⚠️ Validation</span></h3>
-                        <ul style="font-size: 14px;">
-                            <li>Primarily LLM-based metrics</li>
-                            <li>Limited human expert validation</li>
-                            <li>Need ground truth datasets</li>
-                        </ul>
-                        <div style="margin-top: 15px; padding: 10px; background: rgba(255, 152, 0, 0.2); border-radius: 4px; font-size: 13px;">
-                            <strong>Impact:</strong> May overestimate performance
-                        </div>
-                    </div>
-                    <div class="metric-box" style="border-color: #f44336; background: rgba(244, 67, 54, 0.1);">
-                        <h3><span style="color: #f44336;">📊 Domain Variation</span></h3>
-                        <ul style="font-size: 14px;">
-                            <li>Metabolomics: 12% lower QA coherence</li>
-                            <li>Sparse relationships challenging</li>
-                            <li>Novel pathways difficult to model</li>
-                        </ul>
-                        <div style="margin-top: 15px; padding: 10px; background: rgba(244, 67, 54, 0.2); border-radius: 4px; font-size: 13px;">
-                            <strong>Example:</strong> Rare metabolic compounds lack training data
-                        </div>
-                    </div>
-                    <div class="metric-box" style="border-color: #9c27b0; background: rgba(156, 39, 176, 0.1);">
-                        <h3><span style="color: #9c27b0;">💰 Cost & Scalability</span></h3>
-                        <ul style="font-size: 14px;">
-                            <li>Processing time increases with complexity</li>
-                            <li>Large corpora need compute resources</li>
-                            <li>Clinical threshold: expert verification</li>
-                        </ul>
-                        <div style="margin-top: 15px; padding: 10px; background: rgba(156, 39, 176, 0.2); border-radius: 4px; font-size: 13px;">
-                            <strong>Challenge:</strong> Not yet production-ready
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 14: Future Directions -->
-            <section>
-                <h2>Future Directions</h2>
-                <div class="two-columns" style="margin-top: 40px;">
-                    <div class="column">
-                        <div class="metric-box" style="margin-bottom: 20px;">
-                            <h3><span style="color: #4caf50;">✓ Hybrid Approaches</span></h3>
-                            <ul style="font-size: 14px;">
-                                <li>Neuro-symbolic integration</li>
-                                <li>Combining LLMs with rule-based systems</li>
-                            </ul>
-                        </div>
-                        <div class="metric-box" style="margin-bottom: 20px;">
-                            <h3><span style="color: #4fc3f7;">🔄 Coordination</span></h3>
-                            <ul style="font-size: 14px;">
-                                <li>Optimized agent protocols</li>
-                                <li>Dynamic agent selection</li>
-                            </ul>
-                        </div>
-                        <div class="metric-box">
-                            <h3><span style="color: #ff9800;">🎯 Fine-tuning</span></h3>
-                            <ul style="font-size: 14px;">
-                                <li>Domain-specific training</li>
-                                <li>Custom agent specialization</li>
-                            </ul>
-                        </div>
-                    </div>
-                    <div class="column">
-                        <div class="metric-box" style="margin-bottom: 20px;">
-                            <h3><span style="color: #9c27b0;">👥 Expert Feedback</span></h3>
-                            <ul style="font-size: 14px;">
-                                <li>Real-time integration</li>
-                                <li>Human-in-the-loop validation</li>
-                            </ul>
-                        </div>
-                        <div class="metric-box">
-                            <h3><span style="color: #f44336;">🌐 Cross-Domain</span></h3>
-                            <ul style="font-size: 14px;">
-                                <li>Knowledge transfer</li>
-                                <li>Multi-ontology alignment</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- Slide 15: Thank You -->
-            <section>
-                <h1>Thank You!</h1>
-                <h2>Questions?</h2>
-                <div style="margin-top: 50px;">
-                    <p style="font-size: 16px; color: #999;">Paper: "KARMA: Knowledge Augmentation Framework with Robust Multi-agent Architecture"</p>
-                    <p style="font-size: 14px; color: #666; margin-top: 20px;">Evaluation across genomics, proteomics, and metabolomics domains</p>
-                </div>
-            </section>
+            <!-- Continue with remaining slides in next command -->
         </div>
     </div>
 
