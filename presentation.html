@@ -192,28 +192,30 @@
             <!-- SLIDE 2: Overview -->
             <section>
                 <h2>Overview</h2>
-                <div class="numbered-item">
-                    <div class="number">1</div>
-                    <div>
-                        <strong>Problem:</strong> Scientific literature grows exponentially - knowledge graphs (KGs) need automated enrichment
+                <div style="text-align: left; margin: 40px 0;">
+                    <div class="numbered-item">
+                        <div class="number">1</div>
+                        <div>
+                            <strong>Problem:</strong> Scientific literature grows exponentially - knowledge graphs (KGs) need automated enrichment
+                        </div>
                     </div>
-                </div>
-                <div class="numbered-item">
-                    <div class="number">2</div>
-                    <div>
-                        <strong>Solution:</strong> KARMA - Specialized multi-agent LLM architecture for automated KG enrichment
+                    <div class="numbered-item">
+                        <div class="number">2</div>
+                        <div>
+                            <strong>Solution:</strong> KARMA - Specialized multi-agent LLM architecture for automated KG enrichment
+                        </div>
                     </div>
-                </div>
-                <div class="numbered-item">
-                    <div class="number">3</div>
-                    <div>
-                        <strong>Key Innovation:</strong> 9 specialized agents for extraction, validation, and conflict resolution
+                    <div class="numbered-item">
+                        <div class="number">3</div>
+                        <div>
+                            <strong>Key Innovation:</strong> 9 specialized agents for extraction, validation, and conflict resolution
+                        </div>
                     </div>
-                </div>
-                <div class="numbered-item">
-                    <div class="number">4</div>
-                    <div>
-                        <strong>Domains:</strong> Genomics, Proteomics, Metabolomics
+                    <div class="numbered-item">
+                        <div class="number">4</div>
+                        <div>
+                            <strong>Domains:</strong> Genomics, Proteomics, Metabolomics
+                        </div>
                     </div>
                 </div>
             </section>
@@ -332,7 +334,7 @@
                         → <div style="background: rgba(0, 102, 204, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #0066cc;">SAA</div>
                         → <div style="background: rgba(0, 153, 76, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #00994d;">CRA</div>
                         → <div style="background: rgba(255, 152, 0, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #ff9800;">EA</div>
-                        → <div style="background: rgba(76, 175, 80, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #4caf50;">Integration</div>
+                        → <div style="background: rgba(156, 39, 176, 0.2); padding: 12px 18px; border-radius: 20px; border: 2px solid #9c27b0;">Integration</div>
                     </div>
                 </div>
             </section>
@@ -402,28 +404,33 @@
             <!-- SLIDE 10: Agents Part 3 -->
             <section>
                 <h2>KARMA Agents: Part 3</h2>
-                <div class="two-columns">
-                    <div class="column">
-                        <div class="agent-box" style="background: rgba(0, 153, 76, 0.15); border-left-color: #00994d;">
-                            <h3 style="color: #00994d;">Conflict Resolution (CRA)</h3>
-                            <p>Detect contradictions with existing knowledge (8.9)</p>
-                            <ul>
-                                <li>Identifies contradictions</li>
-                                <li>Weighs evidence quality</li>
-                                <li>Makes integration decisions</li>
-                            </ul>
-                        </div>
+                <div class="metrics-grid">
+                    <div class="agent-box" style="background: rgba(0, 153, 76, 0.15); border-left-color: #00994d;">
+                        <h3 style="color: #00994d;">Conflict Resolution (CRA)</h3>
+                        <p>Detect contradictions with existing knowledge (8.9)</p>
+                        <ul style="font-size: 13px;">
+                            <li>Identifies contradictions</li>
+                            <li>Weighs evidence quality</li>
+                            <li>Makes integration decisions</li>
+                        </ul>
                     </div>
-                    <div class="column">
-                        <div class="agent-box" style="background: rgba(255, 152, 0, 0.15); border-left-color: #ff9800;">
-                            <h3 style="color: #ff9800;">Evaluator (EA)</h3>
-                            <p>Aggregate verification signals (8.10-8.12)</p>
-                            <ul>
-                                <li>Combine confidence, clarity, relevance scores</li>
-                                <li>Assess novelty and redundancy</li>
-                                <li>Make acceptance/rejection decisions</li>
-                            </ul>
-                        </div>
+                    <div class="agent-box" style="background: rgba(255, 152, 0, 0.15); border-left-color: #ff9800;">
+                        <h3 style="color: #ff9800;">Evaluator (EA)</h3>
+                        <p>Aggregate verification signals (8.10-8.12)</p>
+                        <ul style="font-size: 13px;">
+                            <li>Combine confidence, clarity, relevance scores</li>
+                            <li>Assess novelty and redundancy</li>
+                            <li>Make acceptance/rejection decisions</li>
+                        </ul>
+                    </div>
+                    <div class="agent-box" style="background: rgba(156, 39, 176, 0.15); border-left-color: #9c27b0;">
+                        <h3 style="color: #9c27b0;">Integration Agent</h3>
+                        <p>Final KG updates (8.13)</p>
+                        <ul style="font-size: 13px;">
+                            <li>Updates knowledge graph</li>
+                            <li>Merges with existing triples</li>
+                            <li>Maintains consistency</li>
+                        </ul>
                     </div>
                 </div>
             </section>
@@ -519,27 +526,41 @@
 
             <!-- SLIDE 14: Extracted Knowledge Examples -->
             <section>
-                <h2>Experimental Setup</h2>
-                <div class="two-columns">
-                    <div class="column">
-                        <h3><span style="color: #4fc3f7;">📚 Data Sources</span></h3>
-                        <ul>
-                            <li><strong>Genomics:</strong> 720 papers</li>
-                            <li><strong>Proteomics:</strong> 360 papers</li>
-                            <li><strong>Metabolomics:</strong> 120 papers</li>
-                        </ul>
-                        <div class="metric-card" style="margin-top: 20px;">
-                            <div class="value">1,200</div>
-                            <div class="label">Total Papers<br>from PubMed</div>
+                <h2>Examples: Extracted Knowledge</h2>
+                <div class="metrics-grid">
+                    <div class="metric-box">
+                        <h3>Genomics</h3>
+                        <p><strong>EGFR variants in lung cancer</strong></p>
+                        <div class="code-block" style="font-size: 12px;">
+                            EGFR --causes--> lung adenocarcinoma<br>
+                            Conf: 0.75 | Rel: 0.40 | Clr: 0.60<br><br>
+
+                            Drug treatment:<br>
+                            MTX-531 --treats--> HNSCC<br>
+                            Conf: 0.99 | Rel: 0.80 | Clr: 0.50
                         </div>
                     </div>
-                    <div class="column">
-                        <h3><span style="color: #ff9800;">🤖 LLM Backbones Tested</span></h3>
-                        <ul>
-                            <li><strong>GLM-4:</strong> 9B params</li>
-                            <li><strong>GPT-4o:</strong> 72.4 MMLU</li>
-                            <li><strong>DeepSeek-v3:</strong> 37B MoE</li>
-                        </ul>
+                    <div class="metric-box">
+                        <h3>Proteomics</h3>
+                        <p><strong>Protein-protein interactions</strong></p>
+                        <div class="code-block" style="font-size: 12px;">
+                            p53 --induces--> apoptosis<br>
+                            Conf: 0.95 | Rel: 0.70 | Clr: 0.85<br><br>
+
+                            MDM2 --interacts_with--> p53<br>
+                            Conf: 0.95 | Rel: 0.20 | Clr: 0.90
+                        </div>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Metabolomics</h3>
+                        <p><strong>Metabolic pathways</strong></p>
+                        <div class="code-block" style="font-size: 12px;">
+                            G6PD --activates--> NADPH production<br>
+                            Conf: 0.75 | Rel: 0.80 | Clr: 0.50<br><br>
+
+                            NADPH surge --prevents--> chromosome missegregation<br>
+                            Conf: 0.75 | Rel: 0.80 | Clr: 0.80
+                        </div>
                     </div>
                 </div>
             </section>
@@ -810,7 +831,7 @@
             <!-- SLIDE 25: Takeaways -->
             <section>
                 <h2>Takeaways</h2>
-                <div class="two-columns">
+                <div class="metrics-grid">
                     <div class="metric-box">
                         <h3>Multi-Agent Advantage</h3>
                         <ul>
@@ -825,6 +846,14 @@
                             <li>Automated KG enrichment from literature</li>
                             <li>Support for clinical decision systems</li>
                             <li>Foundation for AI-driven research</li>
+                        </ul>
+                    </div>
+                    <div class="metric-box">
+                        <h3>Future Potential</h3>
+                        <ul>
+                            <li>Integration with expert feedback loops</li>
+                            <li>Cross-domain knowledge transfer</li>
+                            <li>Enhanced clinical applications</li>
                         </ul>
                     </div>
                 </div>
